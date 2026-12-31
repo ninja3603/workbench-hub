@@ -1,0 +1,4 @@
+*.docx
+*.zip
+*.bat
+__pycache__/
