@@ -1351,6 +1351,172 @@
   }
   .w11-cmd-body { padding: 6px 8px; line-height: 1.45; }
 
+
+  /* --- GEMINI REAL UI (v2.6) --- */
+  .gm-win {
+    background: #F8FAFC;
+    color: #0F172A;
+  }
+  .gm-bar {
+    height: 22px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px 0 54px;
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #1E293B;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .gm-bar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2.5px;
+    background: linear-gradient(90deg, #4285F4 0%, #8B5CF6 55%, #EC4899 100%);
+  }
+  .gm-spark {
+    background: linear-gradient(135deg, #4285F4, #8B5CF6, #EC4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    margin-right: 3px;
+  }
+  .gm-pill {
+    font-size: 8px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: #EEF2FF;
+    color: #4338CA;
+    border: 1px solid #C7D2FE;
+  }
+  .gm-pill.dark {
+    background: #1E293B;
+    color: #E2E8F0;
+    border-color: #334155;
+  }
+  .gm-body {
+    flex: 1;
+    padding: 6px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: hidden;
+    position: relative;
+  }
+  .gm-user-msg {
+    align-self: flex-end;
+    max-width: 92%;
+    background: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    color: #1E1B4B;
+    padding: 3.5px 7px;
+    border-radius: 9px 9px 2px 9px;
+    font-size: 8.6px;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gm-mention {
+    display: inline-block;
+    background: linear-gradient(135deg, #4285F4, #6366F1);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 8.2px;
+    padding: 0 5px;
+    border-radius: 4px;
+    margin-right: 2px;
+  }
+  .gm-ai-card {
+    flex: 1;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 8.6px;
+    line-height: 1.38;
+    color: #1E293B;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .gm-split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .gm-canvas-pane {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 5px 7px;
+    font-size: 8.4px;
+    line-height: 1.35;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    overflow: hidden;
+  }
+  .gm-hl {
+    background: #DBEAFE;
+    color: #1D4ED8;
+    padding: 0 3px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+  .gm-tag-ok {
+    display: inline-block;
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+    font-size: 7.8px;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+  .gm-tag-warn {
+    display: inline-block;
+    background: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+    font-size: 7.8px;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+  .gm-ws-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 7.8px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    color: #334155;
+    margin-right: 3px;
+  }
+  .gm-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 8.3px;
+    padding: 2.5px 6px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 5px;
+  }
+
 </style>
 </head>
 <body>
@@ -1360,12 +1526,12 @@
     <div class="brand">
       <div class="brand-mark">WB</div>
       <span>WORKBENCH</span>
-      <span class="brand-sub" id="totalBadge">v2.5 · 229종</span>
+      <span class="brand-sub" id="totalBadge">v2.6 · 260종</span>
     </div>
 
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
-      <input id="searchInput" type="text" placeholder="목적어·단축키·차트명 검색 (예: 병합, 폭포수, OCR, 인쇄, XLOOKUP)" autocomplete="off" />
+      <input id="searchInput" type="text" placeholder="목적어·단축키·스킬·차트명 검색 (예: @스킬, Canvas, 병합, 폭포수, OCR, XLOOKUP)" autocomplete="off" />
       <button id="searchClear" class="search-clear" title="검색어 지우기">✕</button>
       <span class="search-kbd">/</span>
     </div>
@@ -1462,6 +1628,7 @@
             <option value="charts">📊 AI 차트·그래프</option>
             <option value="diagrams">🧩 AI 도식·인포그래픽</option>
             <option value="antigravity">🚀 안티그래비티</option>
+            <option value="gemini">✨ 제미나이 스킬</option>
             <option value="docs">🤖 AI 문서·기획</option>
             <option value="excel">📗 엑셀(Excel)</option>
             <option value="hwp">📘 한글(HWP)</option>
@@ -1509,6 +1676,7 @@ const TABS = [
   { id: 'charts',      label: '📊 AI 차트·그래프',    accent: '#38BDF8', isAI: true },
   { id: 'diagrams',    label: '🧩 AI 도식·인포그래픽', accent: '#A78BFA', isAI: true },
   { id: 'antigravity', label: '🚀 안티그래비티',       accent: '#F59E0B', isAI: true },
+  { id: 'gemini',      label: '✨ 제미나이 스킬',      accent: '#8B5CF6', isAI: false },
   { id: 'docs',        label: '🤖 AI 문서·기획',      accent: '#EC4899', isAI: true },
   { id: 'excel',       label: '📗 엑셀(Excel)',       accent: '#22C55E', isAI: false },
   { id: 'hwp',         label: '📘 한글(HWP)',         accent: '#3B82F6', isAI: false },
@@ -2252,12 +2420,175 @@ function renderWin11UI(item, mode) {
   </div>`;
 }
 
+
+function renderGeminiUI(item, mode) {
+  const isB = mode === 'before';
+  const id = item.id;
+  let pill = 'Neon · 높음';
+  let body = '';
+
+  if (id === 'GM-01' || id === 'GM-03') {
+    pill = 'Skills 활성';
+    const mentions = id === 'GM-03'
+      ? '<span class="gm-mention">@회의록비서</span><span class="gm-mention">@이메일비서</span>'
+      : '<span class="gm-mention">@주간보고정리</span>';
+    body = isB
+      ? `<div class="gm-user-msg" style="background:#FEF2F2;border-color:#FECACA;color:#991B1B">매번 지시문 10줄 복붙 + 양식 재입력…</div>
+         <div class="gm-ai-card" style="color:#64748B">새 채팅마다 말투·표 규격이 달라져 다시 수정</div>`
+      : `<div class="gm-user-msg">${mentions} 이번 주 메모 정리해 줘</div>
+         <div class="gm-ai-card">
+           <div style="font-weight:700;color:#4338CA;margin-bottom:2px">✓ ${id==='GM-03'?'① 회의록 표 + ② 공유 메일 동시 출력':'저장된 개조식·표 양식 즉시 적용'}</div>
+           <div style="color:#475569;font-size:8.2px">${id==='GM-03'?'1단락 회의록 표 / 2단락 팀원 발송 메일 완성':'□ 추진현황 · ○ 실적 · 표 규격 100% 유지'}</div>
+         </div>`;
+  } else if (id === 'GM-02' || id === 'GM-04' || id === 'GM-05' || id === 'GM-26' || id === 'GM-27') {
+    pill = id === 'GM-27' ? 'GEMINI.md' : '스킬 설정';
+    body = isB
+      ? `<div class="gm-ai-card" style="border-color:#FECACA;background:#FEF2F2">
+           <div style="font-weight:700;color:#DC2626">⚠️ 설정·이관 전 문제</div>
+           <div style="color:#7F1D1D;font-size:8.2px;margin-top:2px">${escHtml(shortText(item.before, 42))}</div>
+         </div>`
+      : `<div class="gm-ai-card" style="gap:3px">
+           <div class="gm-setting-row"><span><strong>이름</strong> ${id==='GM-26'?'ptcf-보고서':id==='GM-27'?'GEMINI.md 규칙':'단가표-견적스킬'}</span><span class="gm-tag-ok">활성</span></div>
+           <div class="gm-setting-row"><span><strong>연동</strong> ${id==='GM-05'?'📁 Drive 단가표 실시간':id==='GM-04'?'PDF·MD 안전 이관':id==='GM-26'?'P·T·C·F 4단 공식':'대화→스킬 자동저장'}</span><span style="color:#4338CA;font-weight:700">✓</span></div>
+         </div>`;
+  } else if (id === 'GM-06') {
+    pill = 'chrome://skills';
+    body = `<div class="gm-split">
+      <div class="gm-canvas-pane" style="background:#F1F5F9">
+        <div style="font-size:7.6px;color:#64748B;border-bottom:1px solid #CBD5E1;padding-bottom:2px">🌐 웹페이지 / 메일</div>
+        <div style="font-size:8px;color:#334155">마케팅 초안·경쟁사 화면 열람 중</div>
+      </div>
+      <div class="gm-canvas-pane" style="border-color:${isB?'#FECACA':'#8B5CF6'}">
+        <div style="font-weight:700;color:${isB?'#DC2626':'#6D28D9'}">${isB?'복붙해 탭 이동':'✦ 사이드패널 자동 발동'}</div>
+        <div style="font-size:8px;color:#475569">${isB?'내용 복사 → Gemini 탭':'@ 호출 없이 브랜드 톤 즉시 검토 ✓'}</div>
+      </div>
+    </div>`;
+  } else if (id === 'GM-07') {
+    pill = '환각 차단';
+    body = isB
+      ? `<div class="gm-ai-card" style="border-color:#FECACA;background:#FEF2F2">
+           <div style="font-weight:700;color:#DC2626">❌ 임의 추측(환각) 발생</div>
+           <div style="font-size:8.2px;color:#7F1D1D">빠진 날짜·예산을 AI가 가짜 수치로 채움</div>
+         </div>`
+      : `<div class="gm-ai-card">
+           <div style="font-weight:700;color:#4338CA">❓ 빠진 조건 2개 먼저 확인</div>
+           <div style="font-size:8.2px;margin-top:2px">1) 예산 범위? ① 1억 ② 5억  <span class="gm-tag-warn">[확인 필요]</span></div>
+         </div>`;
+  } else if (id === 'GM-08' || id === 'GM-09' || id === 'GM-12' || id === 'GM-21') {
+    pill = id === 'GM-09' ? 'HWPX 출력' : id === 'GM-12' ? 'Tasks HTML' : id === 'GM-21' ? 'Antigravity' : 'Canvas';
+    body = isB
+      ? `<div class="gm-ai-card" style="border-color:#FECACA;background:#FEF2F2">
+           <div style="font-weight:700;color:#DC2626">수작업 편집 한계</div>
+           <div style="font-size:8.2px;color:#7F1D1D">${escHtml(shortText(item.before, 42))}</div>
+         </div>`
+      : `<div class="gm-split">
+           <div class="gm-canvas-pane" style="background:#F8FAFC">
+             <div style="font-weight:700;color:#4338CA">💬 지시</div>
+             <div style="font-size:7.8px;color:#475569">${id==='GM-09'?'개조식+표 .hwpx':id==='GM-12'?'입체 슬라이드':id==='GM-21'?'폴더 통째 분석':'드래그 문단만 수정'}</div>
+           </div>
+           <div class="gm-canvas-pane" style="border-color:#6366F1">
+             <div style="display:flex;justify-content:space-between;align-items:center">
+               <strong style="color:#1E3A8A">${id==='GM-09'?'📘 추진계획.hwpx':id==='GM-12'?'🎬 HTML 슬라이드':id==='GM-21'?'📂 로컬 Diff 저장':'📄 Canvas 문서'}</strong>
+               <span class="gm-tag-ok">완료</span>
+             </div>
+             <div style="font-size:7.9px;color:#334155"><span class="gm-hl">부분 교체 ✓</span> ${id==='GM-09'?'3줄 요약·일정표 포함':'Docs·PDF 원클릭 내보내기'}</div>
+           </div>
+         </div>`;
+  } else if (id === 'GM-10' || id === 'GM-15' || id === 'GM-16' || id === 'GM-18' || id === 'GM-19' || id === 'GM-20' || id === 'GM-30') {
+    pill = id === 'GM-15' ? 'Tasks 자율' : id === 'GM-16' ? '예약 07:00' : id === 'GM-18' ? '에이전트' : 'Workspace';
+    body = isB
+      ? `<div class="gm-ai-card" style="border-color:#FECACA;background:#FEF2F2">
+           <div style="font-weight:700;color:#DC2626">여러 앱 수동 왕복</div>
+           <div style="font-size:8.2px;color:#7F1D1D">${escHtml(shortText(item.before, 42))}</div>
+         </div>`
+      : `<div style="display:flex;flex-wrap:wrap;gap:2px">
+           <span class="gm-ws-chip">📧 @Gmail</span><span class="gm-ws-chip">📁 @Drive</span><span class="gm-ws-chip">📅 @Calendar</span>
+         </div>
+         <div class="gm-ai-card">
+           <div style="font-weight:700;color:#047857">✓ ${id==='GM-16'?'평일 07:00 자동 브리핑 알림':id==='GM-15'?'영수증→Sheets·Docs 백그라운드 완결':id==='GM-18'?'빈 일정 확인 후 캘린더 승인 등록':id==='GM-30'?'손글씨·영수증→Docs/Sheets 자동화':'대화창 내 원스톱 조회·인라인 편집'}</div>
+           <div style="font-size:7.9px;color:#475569;margin-top:2px">${escHtml(shortText(item.after, 38))}</div>
+         </div>`;
+  } else if (id === 'GM-13' || id === 'GM-14' || id === 'GM-28' || id === 'GM-29' || id === 'GM-31') {
+    pill = id === 'GM-13' ? 'Deep Research' : id === 'GM-14' ? 'Notebook RAG' : id === 'GM-31' ? '3단 연계' : '데이터 분석';
+    body = isB
+      ? `<div class="gm-ai-card" style="border-color:#FECACA;background:#FEF2F2">
+           <div style="font-weight:700;color:#DC2626">자료 탐색·누락 위험</div>
+           <div style="font-size:8.2px;color:#7F1D1D">${escHtml(shortText(item.before, 42))}</div>
+         </div>`
+      : `<div class="gm-ai-card" style="gap:3px">
+           <div style="display:flex;justify-content:space-between;align-items:center">
+             <strong style="color:#4338CA">${id==='GM-13'?'🔍 공식 출처 비교 보고서':id==='GM-14'?'📚 규정 [제3조] 인용 감사':id==='GM-29'?'📊 전체 행 선검증→대시보드':id==='GM-31'?'🔗 조사→노트북→@스킬':'📑 다중 PDF 비교표'}</strong>
+             <span class="gm-tag-ok">근거 포함</span>
+           </div>
+           <div style="font-size:8px;color:#334155">${escHtml(shortText(item.after, 42))}</div>
+         </div>`;
+  } else if (id === 'GM-17') {
+    pill = '모델 배분';
+    body = isB
+      ? `<div class="gm-ai-card" style="border-color:#FECACA;background:#FEF2F2"><strong style="color:#DC2626">단순 작업에 Carbon 남용</strong><div style="font-size:8.2px;color:#7F1D1D">속도 저하 + 사용량 한도 조기 소진</div></div>`
+      : `<div class="gm-ai-card" style="gap:3px">
+           <div class="gm-setting-row"><span>⚡ Hydrogen (단순 요약)</span><span class="gm-tag-ok">1초 · 절약</span></div>
+           <div class="gm-setting-row" style="border-color:#8B5CF6;background:#EEF2FF"><span>✨ Neon · 높음 (전략 분석)</span><span style="color:#4338CA;font-weight:700">추천 ✓</span></div>
+         </div>`;
+  } else if (id === 'GM-22') {
+    pill = isB ? '기록 켜짐' : '임시 채팅 🔒';
+    body = isB
+      ? `<div class="gm-ai-card" style="border-color:#FECACA;background:#FEF2F2"><strong style="color:#DC2626">⚠️ 실명·계약서 원본 업로드</strong><div style="font-size:8.2px;color:#7F1D1D">개인 계정 AI 학습 유출 위험</div></div>`
+      : `<div class="gm-ai-card" style="background:#0F172A;color:#F8FAFC;border-color:#334155">
+           <div style="font-weight:700;color:#34D399">🛡️ 임시 채팅 + 비식별화 완료</div>
+           <div style="font-size:8px;color:#CBD5E1;margin-top:2px">실명→[고객 1] · 수치 제외 · 목차/프레임만 요청</div>
+         </div>`;
+  } else if (id === 'GM-23') {
+    pill = 'Live · 0.39s';
+    body = isB
+      ? `<div class="gm-ai-card" style="color:#64748B">사진 촬영 → OCR 앱 → 번역기 복붙 3단계…</div>`
+      : `<div class="gm-ai-card" style="background:linear-gradient(135deg,#0F172A,#1E1B4B);color:#fff;border:none;align-items:center;text-align:center">
+           <div style="font-size:10px;font-weight:800;color:#38BDF8">🎙️ ▂▄▆█▆▄▂  0.39초 실시간 통역</div>
+           <div style="font-size:8px;color:#E2E8F0;margin-top:3px">📷 카메라 비추며 서류·설비 즉시 음성 안내</div>
+         </div>`;
+  } else if (id === 'GM-24') {
+    pill = '멀티모달';
+    body = isB
+      ? `<div class="gm-ai-card" style="color:#64748B">1시간 영상 전체 시청 / 포스터 톤 제각각</div>`
+      : `<div class="gm-ai-card" style="gap:3px">
+           <div class="gm-setting-row"><span>▶️ 04:12 · 18:30 핵심 타임스탬프</span><span class="gm-tag-ok">10초 요약</span></div>
+           <div class="gm-setting-row"><span>🎨 등록 브랜드 스타일 + 지정 한글 문구</span><span style="color:#6D28D9;font-weight:700">톤 통일 ✓</span></div>
+         </div>`;
+  } else if (id === 'GM-25') {
+    pill = 'Alt + Space';
+    body = isB
+      ? `<div class="gm-ai-card" style="color:#64748B">엑셀 작업 중 브라우저 탭 찾아 로그인… 흐름 끊김</div>`
+      : `<div style="flex:1;background:#E2E8F0;border-radius:6px;padding:6px;display:flex;align-items:center;justify-content:center">
+           <div style="width:90%;background:#FFFFFF;border:1.5px solid #6366F1;border-radius:8px;padding:5px 8px;box-shadow:0 6px 14px rgba(15,23,42,.2)">
+             <div style="font-size:8.2px;font-weight:800;color:#4338CA">✦ Gemini 미니 창 (Helium · 1초 소환)</div>
+             <div style="font-size:7.8px;color:#475569;margin-top:2px">Alt + Space → 엑셀 오류·영문 메일 즉시 해결</div>
+           </div>
+         </div>`;
+  } else {
+    body = `<div class="gm-user-msg">${escHtml(shortText(item.copy, 34))}</div>
+      <div class="gm-ai-card">
+        <span class="${isB?'gm-tag-warn':'gm-tag-ok'}" style="align-self:flex-start;margin-bottom:2px">${isB?'Before':'After ✓'}</span>
+        <div style="font-size:8.3px">${escHtml(shortText(isB ? item.before : item.after, 46))}</div>
+      </div>`;
+  }
+
+  return `<div class="app-scene gm-win">
+    <div class="gm-bar">
+      <span><span class="gm-spark">✦</span>Gemini</span>
+      <span class="gm-pill ${id==='GM-22'&&!isB?'dark':''}">${pill}</span>
+    </div>
+    <div class="gm-body">${body}</div>
+  </div>`;
+}
+
 function renderOfficeVisual(item, mode = 'after') {
-  const uiHtml = item.tab === 'excel'
-    ? renderExcelUI(item, mode)
-    : item.tab === 'hwp'
-      ? renderHwpUI(item, mode)
-      : renderWin11UI(item, mode);
+  const uiHtml = item.tab === 'gemini'
+    ? renderGeminiUI(item, mode)
+    : item.tab === 'excel'
+      ? renderExcelUI(item, mode)
+      : item.tab === 'hwp'
+        ? renderHwpUI(item, mode)
+        : renderWin11UI(item, mode);
   const shotHtml = mode === 'after'
     ? `<img class="real-shot" src="images/${escHtml(item.id)}.png" alt="" onerror="this.remove()" />`
     : '';
@@ -2294,6 +2625,7 @@ async function loadOfficeData() {
   // 1. Prefer zero-CORS JS bundle if loaded
   if (window.OFFICE_DATA) {
     return [
+      ...(window.OFFICE_DATA.gemini || []),
       ...(window.OFFICE_DATA.excel || []),
       ...(window.OFFICE_DATA.hwp || []),
       ...(window.OFFICE_DATA.windows || [])
@@ -2301,12 +2633,13 @@ async function loadOfficeData() {
   }
   // 2. Fallback to fetch JSON (when served via HTTP without bundle_office.js)
   try {
-    const [ex, hw, wi] = await Promise.all([
+    const [gm, ex, hw, wi] = await Promise.all([
+      fetch('data/gemini.json').then(r => r.ok ? r.json() : []),
       fetch('data/excel.json').then(r => r.ok ? r.json() : []),
       fetch('data/hwp.json').then(r => r.ok ? r.json() : []),
       fetch('data/windows.json').then(r => r.ok ? r.json() : [])
     ]);
-    return [...ex, ...hw, ...wi];
+    return [...gm, ...ex, ...hw, ...wi];
   } catch (e) {
     console.warn('JSON 로드 실패:', e);
     return [];
@@ -2316,7 +2649,7 @@ async function loadOfficeData() {
 function rebuildAllItems(officeItems) {
   state.officeItems = officeItems;
   state.allItems = [...AI_CARDS, ...officeItems, ...state.customItems];
-  document.getElementById('totalBadge').textContent = `v2.5 · ${state.allItems.length}종`;
+  document.getElementById('totalBadge').textContent = `v2.6 · ${state.allItems.length}종`;
 }
 
 /* =========================================================
@@ -2554,13 +2887,7 @@ function openDetailModal(item) {
 
   if (isAI) {
     body.innerHTML = `
-      <div class="modal-svg-box" style="position:relative">
-        <div id="modalStage" style="width:100%;height:100%">${renderCardSVG(item, 'after')}</div>
-        <div class="ba-toggle" id="modalBaToggle" style="right:10px;bottom:10px">
-          <button type="button" data-setmode="before">적용 전</button>
-          <button type="button" data-setmode="after" class="on-after">적용 후</button>
-        </div>
-      </div>
+      <div class="modal-svg-box">${renderCardSVG(item)}</div>
       <div class="info-block"><div class="info-block-title">언제 쓰나요?</div>${escHtml(item.desc || '')}</div>
       <div class="form-grid">
         <div class="field"><label>주제 / 제목 ([주제])</label><input id="bldTopic" type="text" placeholder="예: 2027년 4대강수계 야적퇴비 예산 배분" /></div>
@@ -2590,9 +2917,15 @@ function openDetailModal(item) {
     updateBuilder();
   } else {
     body.innerHTML = `
-      <div class="modal-svg-box">${renderCardSVG(item)}</div>
+      <div class="modal-svg-box" style="position:relative">
+        <div id="modalStage" style="width:100%;height:100%">${renderCardSVG(item, 'after')}</div>
+        <div class="ba-toggle" id="modalBaToggle" style="right:10px;bottom:10px">
+          <button type="button" data-setmode="before">적용 전</button>
+          <button type="button" data-setmode="after" class="on-after">적용 후</button>
+        </div>
+      </div>
       <div class="info-block">
-        <div class="info-block-title">원클릭 복사 단축키 / 명령어</div>
+        <div class="info-block-title">${item.tab === 'gemini' ? '원클릭 복사 프롬프트 / 호출 명령어' : '원클릭 복사 단축키 / 명령어'}</div>
         <div style="font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--accent-text);">${escHtml(item.copy)}</div>
       </div>
       <div class="ba-grid">

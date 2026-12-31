@@ -456,6 +456,179 @@ def parse_windows_docx(path: str):
     return items
 
 
+
+
+def detect_gemini_badges(text_blob: str, is_step3: bool = False):
+    badges = []
+    if is_step3:
+        badges.append('3차 보강')
+    t = text_blob
+    if any(k in t for k in ['활동 기록 켜기', '활동 기록을 켜', '웹 및 앱 활동']):
+        badges.append('활동기록 필수')
+    if any(k in t for k in ['개인정보', '대외비', '보안 정책', '학습에 활용', '기업·학교 미지원']):
+        badges.append('보안·계정 주의')
+    if any(k in t for k in ['유료', 'Pro(', 'Ultra(']) and '무료 포함' not in t and '무료 가능' not in t and '무료 출시' not in t and '무료 제공' not in t and '무료 지원' not in t:
+        badges.append('Pro/유료')
+    return badges
+
+
+def parse_gemini_docx(path: str):
+    doc = docx.Document(path)
+    paras = [p.text.strip() for p in doc.paragraphs if p.text.strip()]
+    items = []
+    cur = None
+
+    header_re = re.compile(r'^(GM-\d+)\s*/\s*([^|]+?)\s*\|\s*(.+)$')
+    for line in paras:
+        if line.startswith('3부.'):
+            break
+        m = header_re.match(line)
+        if m:
+            if cur:
+                items.append(cur)
+            cur = {
+                'id': m.group(1).strip(),
+                'tab': 'gemini',
+                'cat': m.group(2).strip(),
+                'title': m.group(3).strip().replace('`', ''),
+                'copy': '',
+                'tags': [],
+                'diagramType': '제미나이 채팅·스킬 호출',
+                'before': '',
+                'action': '',
+                'after': '',
+                'steps': '',
+                'caution': '',
+                'source': '2단계 정규'
+            }
+            continue
+        if cur is None:
+            continue
+        if line.startswith('• 원클릭 복사값:'):
+            val = line.split(':', 1)[1].strip()
+            if val.startswith('`') and val.endswith('`') and val.count('`') == 2:
+                val = val[1:-1].strip()
+            cur['copy'] = val
+        elif line.startswith('• 검색 키워드:'):
+            cur['tags'] = [t.strip() for t in line.split(':', 1)[1].split(',') if t.strip()]
+        elif line.startswith('• 미니 예시 도식:'):
+            body = line.split(':', 1)[1].strip()
+            m_dt = re.match(r'^\[([^\]]+)\]\s*(.+)$', body)
+            if m_dt:
+                cur['diagramType'] = m_dt.group(1).strip()
+                rest = m_dt.group(2).strip()
+            else:
+                rest = body
+            m_bf = re.search(r'Before:\s*(.*?)(?=\s*/\s*동작:)', rest)
+            m_ac = re.search(r'동작:\s*(.*?)(?=\s*/\s*After:)', rest)
+            m_af = re.search(r'After:\s*(.+)$', rest)
+            if m_bf:
+                cur['before'] = m_bf.group(1).strip()
+            if m_ac:
+                cur['action'] = m_ac.group(1).strip()
+            if m_af:
+                cur['after'] = m_af.group(1).strip()
+        elif line.startswith('• 3단계 사용법:'):
+            cur['steps'] = line.split(':', 1)[1].strip()
+        elif line.startswith('• 실무 주의점:'):
+            cur['caution'] = line.split(':', 1)[1].strip()
+
+    if cur:
+        items.append(cur)
+
+    for it in items:
+        it['badges'] = detect_gemini_badges(f"{it['copy']} {it['caution']} {it['steps']}", is_step3=False)
+
+    step3_specs = [
+        {
+            'id': 'GM-26',
+            'cat': '스킬·Gems 구축',
+            'title': 'P.T.C.F 4단 지침 공식',
+            'copy': '[P: 역할·말투] 너는 10년 차 [담당자]야. [T: 할 일] 아래 [메모/클레임]을 정리해 줘. [C: 조건·금지] 원문에 없는 사유·수치는 지어내지 말고 [확인 필요]로 남겨. [F: 형식] 제목·3문단·표로 500자 이내 작성해 줘.',
+            'tags': ['PTCF', '지침공식', '커닝페이퍼', '스킬설계', '환각차단'],
+            'diagramType': 'Gems·스킬 설정창',
+            'before': '"사과 회신 메일 써줘"라고만 입력해 회사 기준에 없는 보상안까지 AI가 임의로 지어냄',
+            'action': 'P(역할) · T(할 일) · C(금지 조건) · F(출력 형식) 4단 구조로 스킬 지침 고정',
+            'after': '매번 정해진 문단 구조와 금지 원칙을 100% 지킨 실무 결과물 즉시 출력',
+            'steps': '1) 스킬 만들기 화면에서 P·T·C·F 4개 블록으로 지침 작성 2) C(금지 조건)에 [확인 필요] 규칙 명시 3) 짧은 예시 1개를 커닝 페이퍼처럼 첨부해 저장',
+            'caution': '지침이 너무 길어지면 핵심 규칙을 놓치므로 4단 구조로 짧고 명확하게 작성하는 것이 효과적입니다.'
+        },
+        {
+            'id': 'GM-27',
+            'cat': '스킬·Gems 구축',
+            'title': '4층 우선순위·GEMINI.md',
+            'copy': '이 폴더의 GEMINI.md를 읽고, 한국어 응답 및 파일 삭제 전 사전 확인 규칙을 요약해 줘.',
+            'tags': ['GEMINI.md', '4층작동', '모드분리', '메모리충돌방지', '작업규칙'],
+            'diagramType': 'Gems·스킬 설정창',
+            'before': '대화용 상시 메모리와 업무용 스킬 지침이 충돌해 출력 형식이 흔들리거나 매번 작업 규칙을 재입력',
+            'action': '하네스 > 직접 지시 > 메모리 > 스킬 4순위 위계 적용 및 프로젝트 폴더 내 GEMINI.md 고정',
+            'after': '작업 모드에서 메모리 간섭 없이 GEMINI.md·스킬 규칙대로 일관된 결과물 생성',
+            'steps': '1) Antigravity/프로젝트 폴더 루트에 GEMINI.md 파일 생성 2) 한국어 응답·원본 보존·삭제 전 확인 등 필수 규칙 기재 3) 작업 시작 시 GEMINI.md 확인 지시로 규칙 동기화',
+            'caution': '개인 대화용 상시 메모리가 업무용 출력 양식을 덮어쓸 수 있으므로 정형 보고서 작업 시 모드 분리가 중요합니다.'
+        },
+        {
+            'id': 'GM-28',
+            'cat': '문서·보고서·Canvas',
+            'title': '대용량 PDF 다중 구조화',
+            'copy': '첨부한 [경비 규정 PDF / 다중 계약서]에서 [필수 제출 서류·마감일·변경된 기준]만 뽑아 비교표로 정리해 줘.',
+            'tags': ['대용량PDF', '다중문서비교', '토큰관리', '규정요약', '비교표'],
+            'diagramType': '멀티모달·리서치 결과',
+            'before': '수백 쪽짜리 PDF 규정집이나 복수 계약서를 열어놓고 Ctrl+F로 대조하며 변경 기준을 수동 탐색',
+            'action': '채팅창 + > 파일 업로드(개당 100MB·최대 10개) 후 핵심 추출 항목을 한 번에 모아 요청',
+            'after': '여러 문서의 제출 서류·마감일·변경 기준만 항목별 비교표로 10초 만에 구조화',
+            'steps': '1) 채팅창에 비교할 PDF·DOCX 파일(최대 10개) 일괄 첨부 2) 뽑을 열 항목을 지정해 한 번에 질문 3) 결과 표를 Google Sheets/Docs로 내보내기',
+            'caution': '무료 계정은 32K 토큰·일일 한도가 있어 질문을 한 번에 모아 요청해야 하며, Pro/Ultra는 100만 토큰(최대 1,500쪽)을 지원합니다.'
+        },
+        {
+            'id': 'GM-29',
+            'cat': '리서치·데이터·분석',
+            'title': '엑셀 선검증·차트 대시보드',
+            'copy': '1단계: 첨부한 스프레드시트의 행 개수와 항목 내용을 꼼꼼하게 먼저 살펴봐 줘. / 2단계: 확인이 끝났으면 유형별·월별 건수와 평균 처리 시간을 계산해 인터랙티브 차트 대시보드로 만들어 줘. 미처리 건은 빨간색으로 표시해 줘.',
+            'tags': ['엑셀분석', '데이터선검증', '누락방지', '대시보드', '차트시각화'],
+            'diagramType': '멀티모달·리서치 결과',
+            'before': '엑셀을 올리자마자 분석을 시켜 20명 중 5명 데이터만 읽고 나머지를 누락하는 오류 발생',
+            'action': '1단계 전체 행 개수·열 선검증 요청 → 확인 후 2단계 인터랙티브 차트 대시보드 생성',
+            'after': '전체 행 누락 0건 검증 후 월별·미처리 필터링이 작동하는 시각화 차트 대시보드 완성',
+            'steps': '1) 엑셀·CSV 업로드 후 1단계 선검증 프롬프트로 전체 행·열 인식 확인 2) 누락 없음 확인 후 2단계 대시보드 프롬프트 실행 3) 미처리 항목 강조 및 필터 동작 점검',
+            'caution': '대용량 시트일수록 1단계 선검증을 생략하면 일부 행만 샘플링해 집계 오차가 날 수 있으므로 2단계 분리 요청이 안전합니다.'
+        },
+        {
+            'id': 'GM-30',
+            'cat': '워크스페이스·도구연동',
+            'title': '손글씨·영수증 자동 문서화',
+            'copy': '[손글씨]: 이 손글씨 메모를 후임자가 바로 볼 수 있는 항목별 인수인계서 Google 문서로 만들어 줘. / [영수증]: 날짜·가맹점·금액·결제수단별로 법인과 개인 합계를 나눠 Google Sheets로 정리해 줘.',
+            'tags': ['손글씨인식', '영수증정리', '인수인계서', '법인카드', '자동시트'],
+            'diagramType': '워크스페이스 연동',
+            'before': '전임자의 흐릿한 손글씨 메모나 영수증 뭉치를 보며 날짜를 계산하고 엑셀·문서에 일일이 타이핑',
+            'action': '손글씨·영수증 사진 다수 첨부 → Google Docs 인수인계서 또는 법인/개인 구분 Sheets 생성 지시',
+            'after': '날짜·요일 오류까지 잡아낸 Google Docs와 카드 번호별 법인·개인 합계 Google Sheets 즉시 완성',
+            'steps': '1) 손글씨 메모 또는 영수증 사진 여러 장을 채팅창에 업로드 2) 출력할 앱(Google Docs / Google Sheets)과 분류 열 명시 3) 생성된 문서 링크를 열어 합계 금액 최종 확인',
+            'caution': '영수증 내 개인 카드번호·성명 등 민감 정보가 포함된 경우 업로드 전 가리거나 사내 보안 규정을 확인하세요.'
+        },
+        {
+            'id': 'GM-31',
+            'cat': '리서치·데이터·분석',
+            'title': '딥리서치→노트북→스킬 3단',
+            'copy': '@[내보고서스킬] 연결한 Deep Research 노트북 자료를 근거로 우리 기관 보고서 양식에 맞춰 브리핑 자료를 작성해 줘.',
+            'tags': ['3단연계', '호환우회', '딥리서치노트북', '근거보고서', '워크플로우'],
+            'diagramType': '멀티모달·리서치 결과',
+            'before': '스킬이 Deep Research와 한 대화에서 호환되지 않아 조사와 기관 문체 적용을 따로 하느라 맥락이 끊김',
+            'action': 'Deep Research 완료 후 [노트북에 저장] → 새 채팅에서 노트북 연결 + @내보고서스킬 동시 실행',
+            'after': '공식 출처 근거(노트북)와 우리 기관 보고서 양식(@스킬)이 동시에 적용된 브리핑 자료 완성',
+            'steps': '1) Deep Research 심층 조사 완료 후 상단 [노트북에 저장] 클릭 2) 새 채팅창에서 + > 업로드 > 해당 노트북 연결 3) @내보고서스킬을 호출해 기관 양식으로 브리핑 작성',
+            'caution': '노트북이 연결된 스킬은 타인에게 공유할 수 없으며, 노트북당 소스는 최대 50개까지 연결 가능합니다.'
+        }
+    ]
+    existing_ids = {x['id'] for x in items}
+    for sp in step3_specs:
+        if sp['id'] not in existing_ids:
+            sp['tab'] = 'gemini'
+            sp['source'] = '3단계 보강'
+            sp['badges'] = detect_gemini_badges(f"{sp['copy']} {sp['caution']}", is_step3=True)
+            items.append(sp)
+    return items
+
+
 def main():
     parser = argparse.ArgumentParser(description='NotebookLM DOCX 3종 → 웹 치트시트 JSON/JS 빌더')
     parser.add_argument('--input-dir', default='.', help='DOCX 원본 파일이 있는 폴더')
@@ -466,8 +639,9 @@ def main():
     excel_path = os.path.join(args.input_dir, 'excel-cheatsheet-qa-full.docx')
     hwp_path = os.path.join(args.input_dir, 'hwp-cheatsheet-qa-guide.docx')
     win_path = os.path.join(args.input_dir, 'pc-cheatsheet-qa-archive.docx')
+    gemini_path = os.path.join(args.input_dir, 'gemini-skills-qa-export.docx')
 
-    for p in (excel_path, hwp_path, win_path):
+    for p in (excel_path, hwp_path, win_path, gemini_path):
         if not os.path.exists(p):
             print(f"[오류] 파일을 찾을 수 없습니다: {p}", file=sys.stderr)
             sys.exit(1)
@@ -475,25 +649,36 @@ def main():
     excel_items = parse_excel_docx(excel_path)
     hwp_items = parse_hwp_docx(hwp_path)
     win_items = parse_windows_docx(win_path)
+    gemini_items = parse_gemini_docx(gemini_path)
 
-    for fn, data in [('excel.json', excel_items), ('hwp.json', hwp_items), ('windows.json', win_items)]:
+    for fn, data in [
+        ('excel.json', excel_items),
+        ('hwp.json', hwp_items),
+        ('windows.json', win_items),
+        ('gemini.json', gemini_items)
+    ]:
         with open(os.path.join(args.out_dir, fn), 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
 
-    bundle = {'excel': excel_items, 'hwp': hwp_items, 'windows': win_items}
+    bundle = {'excel': excel_items, 'hwp': hwp_items, 'windows': win_items, 'gemini': gemini_items}
     with open(os.path.join(args.out_dir, 'bundle_office.js'), 'w', encoding='utf-8') as f:
         f.write('window.OFFICE_DATA = ')
         json.dump(bundle, f, ensure_ascii=False)
         f.write(';\n')
 
-    print('=== WORKBENCH v2 데이터 빌드 및 검증 완료 ===')
+    print('=== WORKBENCH v2.6 데이터 빌드 및 검증 완료 ===')
     total = 0
-    for name, arr in [('엑셀(Excel)', excel_items), ('한글(HWP)', hwp_items), ('윈도우(PC)', win_items)]:
+    for name, arr in [
+        ('제미나이 스킬', gemini_items),
+        ('엑셀(Excel)', excel_items),
+        ('한글(HWP)', hwp_items),
+        ('윈도우(PC)', win_items)
+    ]:
         s3 = sum(1 for x in arr if x['source'] == '3단계 보강')
         miss = sum(1 for x in arr if not (x['copy'] and x['before'] and x['after'] and x['steps']))
         total += len(arr)
         print(f" - {name:12s}: {len(arr):3d}개 (정규 {len(arr)-s3} + 3차보강 {s3}) | 필드 누락: {miss}건")
-    print(f" - 오피스·PC 합계: {total}개 → {args.out_dir}/excel.json, hwp.json, windows.json, bundle_office.js 저장 완료")
+    print(f" - 동적 데이터 합계: {total}개 → {args.out_dir}/gemini.json, excel.json, hwp.json, windows.json, bundle_office.js 저장 완료")
 
 
 if __name__ == '__main__':
