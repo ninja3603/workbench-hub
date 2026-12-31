@@ -819,6 +819,538 @@
     .ba-grid, .form-grid { grid-template-columns: 1fr; }
     .brand-sub { display: none; }
   }
+
+  /* =========================================================
+     REAL APP UI MINI MOCKUPS (v2.5 — EXCEL / HWP / WINDOWS 11)
+     ========================================================= */
+  .card-thumb {
+    height: 162px !important;
+    padding: 0;
+  }
+  .modal-svg-box {
+    height: 220px !important;
+    padding: 0;
+  }
+  .real-shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 4;
+    background: var(--svg-bg);
+  }
+  .ba-toggle {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    z-index: 6;
+    display: inline-flex;
+    background: rgba(9, 9, 11, 0.78);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .ba-toggle button {
+    border: none;
+    background: transparent;
+    color: #CBD5E1;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: all 0.12s;
+  }
+  .ba-toggle button.on-before { background: #EF4444; color: #FFFFFF; }
+  .ba-toggle button.on-after  { background: #10B981; color: #FFFFFF; }
+
+  .app-scene {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Malgun Gothic', var(--font-sans);
+    text-align: left;
+    user-select: none;
+    overflow: hidden;
+    position: relative;
+  }
+  .modal-svg-box .app-scene {
+    font-size: 12px;
+  }
+
+  /* --- EXCEL REAL UI --- */
+  .xl-win {
+    background: #FFFFFF;
+    color: #111827;
+  }
+  .xl-bar {
+    height: 22px;
+    background: #217346;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px 0 54px;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .xl-bar-title { display: flex; align-items: center; gap: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .xl-win-ctl { font-size: 9px; opacity: 0.85; letter-spacing: 3px; flex-shrink: 0; }
+  .xl-fxbar {
+    height: 20px;
+    background: #F8FAFC;
+    border-bottom: 1px solid #CBD5E1;
+    display: flex;
+    align-items: center;
+    font-size: 9.5px;
+    flex-shrink: 0;
+  }
+  .xl-namebox {
+    width: 34px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: #334155;
+    border-right: 1px solid #CBD5E1;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .xl-fx {
+    padding: 0 6px;
+    font-style: italic;
+    font-weight: 700;
+    color: #64748B;
+    border-right: 1px solid #E2E8F0;
+    flex-shrink: 0;
+  }
+  .xl-fxval {
+    padding: 0 6px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: #0F172A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+  .xl-grid-wrap {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+  }
+  .xl-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 9.8px;
+    line-height: 1.25;
+  }
+  .modal-svg-box .xl-tbl { font-size: 11.5px; }
+  .xl-tbl th {
+    background: #F1F5F9;
+    color: #475569;
+    font-weight: 700;
+    border: 1px solid #CBD5E1;
+    padding: 2px 3px;
+    text-align: center;
+    font-size: 9px;
+  }
+  .xl-tbl td {
+    border: 1px solid #E2E8F0;
+    padding: 3px 5px;
+    color: #1E293B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    position: relative;
+  }
+  .xl-tbl td.rh {
+    width: 22px;
+    background: #F1F5F9;
+    color: #64748B;
+    text-align: center;
+    font-size: 8.5px;
+    font-weight: 600;
+    padding: 2px;
+    border-color: #CBD5E1;
+  }
+  .xl-tbl td.hdr { background: #EBF3EE; font-weight: 700; color: #14532D; }
+  .xl-tbl td.sel { background: rgba(33, 115, 70, 0.14); }
+  .xl-tbl td.act {
+    outline: 2px solid #217346;
+    outline-offset: -2px;
+    background: rgba(33, 115, 70, 0.08);
+    font-weight: 700;
+  }
+  .xl-tbl td.act::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 5px;
+    height: 5px;
+    background: #217346;
+  }
+  .xl-tbl td.err { background: #FEF2F2; color: #DC2626; font-weight: 700; }
+  .xl-tbl td.ok  { background: #ECFDF5; color: #047857; font-weight: 700; }
+  .xl-tbl td.warn{ background: #FEF3C7; color: #B45309; font-weight: 700; }
+  .xl-tbl td.bdr { border: 1px solid #334155 !important; }
+  .xl-tbl td.tbl-blue { background: #DBEAFE; color: #1E3A8A; font-weight: 700; }
+  .xl-tbl td.tbl-zebra { background: #F0F7FF; }
+  .xl-flt {
+    display: inline-block;
+    float: right;
+    background: #FFFFFF;
+    border: 1px solid #94A3B8;
+    border-radius: 2px;
+    font-size: 7px;
+    padding: 0 2px;
+    color: #334155;
+    line-height: 1.3;
+  }
+  .xl-sheets {
+    height: 18px;
+    background: #F1F5F9;
+    border-top: 1px solid #CBD5E1;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 6px;
+    gap: 3px;
+    font-size: 8.5px;
+    flex-shrink: 0;
+  }
+  .xl-tab {
+    padding: 1px 7px;
+    background: #E2E8F0;
+    color: #475569;
+    border-radius: 3px 3px 0 0;
+  }
+  .xl-tab.active {
+    background: #FFFFFF;
+    color: #217346;
+    font-weight: 700;
+    border: 1px solid #CBD5E1;
+    border-bottom: 2px solid #217346;
+  }
+  .xl-dialog {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    background: #FFFFFF;
+    border: 1px solid #94A3B8;
+    border-radius: 6px;
+    box-shadow: 0 6px 16px rgba(15,23,42,0.22);
+    padding: 5px 7px;
+    font-size: 8.8px;
+    color: #0F172A;
+    z-index: 3;
+    min-width: 118px;
+  }
+  .xl-dialog-hdr {
+    font-weight: 700;
+    color: #217346;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 2px;
+    margin-bottom: 3px;
+  }
+  .xl-keytip {
+    display: inline-block;
+    background: #18181B;
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    font-weight: 800;
+    padding: 0 4px;
+    border-radius: 2px;
+    margin-right: 2px;
+  }
+  .xl-dbar {
+    height: 11px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #22C55E, #86EFAC);
+    display: flex;
+    align-items: center;
+    padding-left: 3px;
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #052E16;
+  }
+
+  /* --- HWP (한글) REAL UI --- */
+  .hw-win {
+    background: #CBD5E1;
+    color: #0F172A;
+  }
+  .hw-bar {
+    height: 22px;
+    background: #0072CE;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px 0 54px;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .hw-ribbon {
+    height: 18px;
+    background: #F8FAFC;
+    border-bottom: 1px solid #CBD5E1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 8.5px;
+    color: #475569;
+    flex-shrink: 0;
+  }
+  .hw-chip {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 3px;
+    padding: 0 4px;
+    color: #1E293B;
+    font-weight: 600;
+  }
+  .hw-desk {
+    flex: 1;
+    padding: 6px 10px;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hw-paper {
+    flex: 1;
+    background: #FFFFFF;
+    border: 1px solid #94A3B8;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+    padding: 7px 10px;
+    font-size: 9.5px;
+    line-height: 1.45;
+    color: #111827;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .modal-svg-box .hw-paper { font-size: 11px; padding: 10px 14px; }
+  .hw-paper.mini {
+    max-width: 115px;
+    padding: 5px 6px;
+    font-size: 8.2px;
+    justify-content: flex-start;
+  }
+  .hw-paper.land {
+    max-width: 132px;
+    height: 68px;
+    align-self: center;
+    border-color: #0072CE;
+    background: #F0F9FF;
+  }
+  .hw-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 9px;
+  }
+  .hw-tbl td {
+    border: 1px solid #64748B;
+    padding: 3px 4px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hw-tbl td.f5 {
+    background: rgba(0, 114, 206, 0.18);
+    position: relative;
+  }
+  .hw-tbl td.f5::after {
+    content: '●';
+    position: absolute;
+    right: 3px;
+    top: 1px;
+    font-size: 6px;
+    color: #EF4444;
+  }
+  .hw-tbl.pub td { border-left: none; border-right: none; border-color: #CBD5E1; }
+  .hw-tbl.pub tr:first-child td {
+    border-top: 2px solid #1E3A5F;
+    border-bottom: 2px double #1E3A5F;
+    background: #EBF1F6;
+    font-weight: 700;
+    color: #1E3A5F;
+  }
+  .hw-tbl.pub tr:last-child td { border-bottom: 2px solid #1E3A5F; }
+  .hw-mark {
+    color: #0284C7;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    background: #E0F2FE;
+    padding: 0 3px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+  .hw-bad {
+    color: #DC2626;
+    background: #FEE2E2;
+    padding: 0 3px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+  .hw-good {
+    color: #047857;
+    background: #D1FAE5;
+    padding: 0 3px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+
+  /* --- WINDOWS 11 REAL UI --- */
+  .w11-win {
+    background: radial-gradient(circle at 25% 25%, #38BDF8 0%, #1D4ED8 48%, #0F172A 100%);
+    color: #F8FAFC;
+  }
+  .w11-desktop {
+    flex: 1;
+    padding: 24px 10px 6px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .w11-taskbar {
+    height: 20px;
+    background: rgba(15, 23, 42, 0.86);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(255,255,255,0.14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    font-size: 8.5px;
+    flex-shrink: 0;
+  }
+  .w11-tb-center {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 auto;
+  }
+  .w11-start {
+    width: 11px;
+    height: 11px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+  }
+  .w11-start span { background: #38BDF8; border-radius: 1px; }
+  .w11-tb-ico {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.16);
+    display: grid;
+    place-items: center;
+    font-size: 7.5px;
+    font-weight: 800;
+  }
+  .w11-tb-ico.hl { background: #38BDF8; color: #0F172A; }
+  .w11-clock {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: #E2E8F0;
+    white-space: nowrap;
+  }
+  .w11-app {
+    background: #FFFFFF;
+    color: #0F172A;
+    border-radius: 6px;
+    border: 1px solid rgba(15,23,42,0.22);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.32);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-size: 9px;
+  }
+  .w11-app-hdr {
+    height: 16px;
+    background: #F1F5F9;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    font-size: 8px;
+    font-weight: 700;
+    color: #334155;
+    flex-shrink: 0;
+  }
+  .w11-app-body {
+    padding: 5px 7px;
+    flex: 1;
+    overflow: hidden;
+    line-height: 1.35;
+  }
+  .w11-popup {
+    background: rgba(255, 255, 255, 0.96);
+    color: #0F172A;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.38);
+    padding: 6px 8px;
+    font-size: 9px;
+    width: 82%;
+    max-width: 240px;
+  }
+  .w11-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.5px 5px;
+    border-radius: 4px;
+    font-size: 8.8px;
+  }
+  .w11-row.sel { background: #DBEAFE; color: #1E3A8A; font-weight: 700; }
+  .w11-cmd-win {
+    background: #0C0C0C;
+    color: #E2E8F0;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    width: 88%;
+    font-family: var(--font-mono);
+    font-size: 8.8px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  }
+  .w11-cmd-hdr {
+    background: #1E293B;
+    padding: 2px 7px;
+    font-size: 8px;
+    color: #94A3B8;
+  }
+  .w11-cmd-body { padding: 6px 8px; line-height: 1.45; }
+
 </style>
 </head>
 <body>
@@ -828,7 +1360,7 @@
     <div class="brand">
       <div class="brand-mark">WB</div>
       <span>WORKBENCH</span>
-      <span class="brand-sub" id="totalBadge">v2.0 · 229종</span>
+      <span class="brand-sub" id="totalBadge">v2.5 · 229종</span>
     </div>
 
     <div class="search-wrap">
@@ -1266,419 +1798,478 @@ function renderAiSVG(item) {
   return map[k] || map.doc_ui;
 }
 
-/* 2-2. Flagship Hero SVGs for Top 25 Iconic Office/PC Items + 13-Pattern Dynamic Engine */
-function renderOfficeSVG(item) {
+
+/* 2-2. REAL APP UI MINI MOCKUP ENGINE (v2.5 — EXCEL / HWP / WINDOWS 11) */
+function renderExcelUI(item, mode) {
+  const isB = mode === 'before';
   const id = item.id;
-  const keyBadge = escHtml(shortKey(item.copy));
-  const accent = item.tab === 'excel' ? '#22C55E' : item.tab === 'hwp' ? '#3B82F6' : '#06B6D4';
+  const k = escHtml(shortKey(item.copy));
+  let fxCell = 'B2', fxText = isB ? '원본 데이터' : item.copy;
+  let inner = '';
+  let showTabs = false, activeTabIdx = 0;
 
-  /* --- HERO CUSTOM SVGs FOR HIGH-IMPACT FUNCTIONS --- */
-  const hero = {
-    'EX-01': `<svg viewBox="0 0 320 120">
-      <rect x="22" y="16" width="96" height="88" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="28" y="24" width="84" height="16" rx="3" fill="#22C55E" fill-opacity=".25" stroke="#22C55E"/>
-      <text x="70" y="35" text-anchor="middle" fill="#22C55E" font-size="9.5" font-weight="700">A1 (시작)</text>
-      <text x="70" y="58" text-anchor="middle" fill="var(--svg-muted)" font-size="9">A2 ··· A499</text>
-      <rect x="28" y="76" width="84" height="18" rx="3" fill="var(--svg-cell)"/>
-      <text x="70" y="88" text-anchor="middle" fill="var(--svg-muted)" font-size="9">A500</text>
-      <rect x="128" y="45" width="64" height="28" rx="7" fill="#22C55E"/><text x="160" y="63" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="10" font-weight="800">Ctrl+↓</text>
-      <rect x="202" y="16" width="96" height="88" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-      <path d="M250 32 V72 M244 66 L250 73 L256 66" fill="none" stroke="#22C55E" stroke-width="2.2"/>
-      <rect x="208" y="76" width="84" height="18" rx="3" fill="#22C55E" fill-opacity=".25" stroke="#22C55E"/>
-      <text x="250" y="88" text-anchor="middle" fill="#22C55E" font-size="9.5" font-weight="800">A500 도착!</text>
-    </svg>`,
-    'EX-08': `<svg viewBox="0 0 320 120">
-      <rect x="20" y="20" width="100" height="80" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <text x="70" y="40" text-anchor="middle" fill="var(--svg-muted)" font-size="9">수식+노란서식</text>
-      <rect x="30" y="48" width="80" height="26" rx="4" fill="#F59E0B" fill-opacity=".25" stroke="#F59E0B"/>
-      <text x="70" y="65" text-anchor="middle" fill="#F59E0B" font-family="monospace" font-size="10" font-weight="700">=A2+B2</text>
-      <rect x="128" y="45" width="64" height="28" rx="7" fill="#22C55E"/><text x="160" y="62" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="9" font-weight="800">Ctrl+⇧+V</text>
-      <rect x="200" y="20" width="100" height="80" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-      <text x="250" y="40" text-anchor="middle" fill="#22C55E" font-size="9" font-weight="700">순수 값만 이식</text>
-      <rect x="210" y="48" width="80" height="26" rx="4" fill="var(--svg-cell)" stroke="#22C55E"/>
-      <text x="250" y="65" text-anchor="middle" fill="var(--svg-text)" font-family="monospace" font-size="11.5" font-weight="800">500</text>
-    </svg>`,
-    'EX-17': `<svg viewBox="0 0 320 120">
-      <rect x="20" y="20" width="100" height="80" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <text x="70" y="46" text-anchor="middle" fill="var(--svg-text)" font-family="monospace" font-size="10">150,000</text>
-      <text x="70" y="68" text-anchor="middle" fill="var(--svg-text)" font-family="monospace" font-size="10">200,000</text>
-      <text x="70" y="88" text-anchor="middle" fill="var(--svg-muted)" font-size="8.5">수기 구분 불가</text>
-      <rect x="128" y="45" width="64" height="28" rx="7" fill="#22C55E"/><text x="160" y="63" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="10.5" font-weight="800">Ctrl + \`</text>
-      <rect x="200" y="20" width="100" height="80" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-      <text x="250" y="46" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="10" font-weight="700">=A2*B2</text>
-      <rect x="210" y="56" width="80" height="20" rx="4" fill="#F87171" fill-opacity=".22" stroke="#F87171"/>
-      <text x="250" y="70" text-anchor="middle" fill="#F87171" font-family="monospace" font-size="9.5" font-weight="700">200000(수기!)</text>
-    </svg>`,
-    'EX-26': `<svg viewBox="0 0 320 120">
-      <rect x="20" y="18" width="102" height="84" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <text x="71" y="34" text-anchor="middle" fill="var(--svg-muted)" font-size="9">기준표 (역방향)</text>
-      <rect x="28" y="44" width="42" height="22" rx="3" fill="#22C55E" fill-opacity=".25" stroke="#22C55E"/><text x="49" y="58" text-anchor="middle" fill="#22C55E" font-size="9" font-weight="700">5,000</text>
-      <rect x="74" y="44" width="40" height="22" rx="3" fill="var(--svg-cell)"/><text x="94" y="58" text-anchor="middle" fill="var(--svg-text)" font-size="9">P01</text>
-      <path d="M90 74 Q70 90 50 74" fill="none" stroke="#22C55E" stroke-width="2"/><polygon points="48,72 56,72 52,78" fill="#22C55E"/>
-      <rect x="130" y="45" width="66" height="28" rx="7" fill="#22C55E"/><text x="163" y="63" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="9.5" font-weight="800">XLOOKUP</text>
-      <rect x="204" y="18" width="96" height="84" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-      <text x="252" y="46" text-anchor="middle" fill="var(--svg-muted)" font-size="9">P01 단가 조회</text>
-      <rect x="216" y="56" width="72" height="24" rx="4" fill="#22C55E" fill-opacity=".2" stroke="#22C55E"/>
-      <text x="252" y="72" text-anchor="middle" fill="#22C55E" font-size="11" font-weight="800">5,000 ✓</text>
-    </svg>`,
-    'EX-34': `<svg viewBox="0 0 320 120">
-      <rect x="20" y="20" width="98" height="80" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="28" y="28" width="82" height="18" rx="3" fill="var(--svg-cell)"/><text x="69" y="40" text-anchor="middle" fill="var(--svg-muted)" font-size="9">부서 | 금액</text>
-      <line x1="28" y1="58" x2="110" y2="58" stroke="var(--svg-stroke)" stroke-width="4"/>
-      <line x1="28" y1="72" x2="110" y2="72" stroke="var(--svg-stroke)" stroke-width="4"/>
-      <line x1="28" y1="86" x2="110" y2="86" stroke="var(--svg-stroke)" stroke-width="4"/>
-      <rect x="126" y="45" width="68" height="28" rx="7" fill="#22C55E"/><text x="160" y="63" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="9" font-weight="800">Ctrl+⇧+L</text>
-      <rect x="202" y="20" width="98" height="80" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-      <rect x="210" y="28" width="82" height="18" rx="3" fill="#22C55E" fill-opacity=".24"/><text x="251" y="40" text-anchor="middle" fill="#22C55E" font-size="9" font-weight="700">부서▼ 금액▼</text>
-      <line x1="210" y1="60" x2="290" y2="60" stroke="#22C55E" stroke-width="4"/>
-      <line x1="210" y1="76" x2="276" y2="76" stroke="#22C55E" stroke-width="4" opacity=".6"/>
-    </svg>`,
-    'EX-37': `<svg viewBox="0 0 320 120">
-      <rect x="18" y="18" width="108" height="84" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <text x="72" y="40" text-anchor="middle" fill="var(--svg-text)" font-family="monospace" font-size="8.5">010-****-5678</text>
-      <text x="72" y="62" text-anchor="middle" fill="var(--svg-muted)" font-size="9">(빈칸)</text>
-      <text x="72" y="82" text-anchor="middle" fill="var(--svg-muted)" font-size="9">(빈칸)</text>
-      <rect x="132" y="45" width="56" height="28" rx="7" fill="#22C55E"/><text x="160" y="63" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="10.5" font-weight="800">Ctrl+E</text>
-      <rect x="194" y="18" width="108" height="84" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-      <text x="248" y="40" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="8.5" font-weight="700">010-****-5678</text>
-      <text x="248" y="62" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="8.5" font-weight="700">010-****-5432</text>
-      <text x="248" y="82" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="8.5" font-weight="700">010-****-9012</text>
-    </svg>`,
-    'EX-38': `<svg viewBox="0 0 320 120">
-      <rect x="20" y="18" width="90" height="84" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <text x="65" y="36" text-anchor="middle" fill="var(--svg-muted)" font-size="9">1,000행 원장</text>
-      ${[46,58,70,82].map(y=>`<line x1="30" y1="${y}" x2="100" y2="${y}" stroke="var(--svg-stroke)" stroke-width="3"/>`).join('')}
-      <rect x="120" y="45" width="60" height="28" rx="7" fill="#22C55E"/><text x="150" y="63" text-anchor="middle" fill="#09090B" font-size="10" font-weight="800">피벗</text>
-      <rect x="190" y="18" width="110" height="84" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-      <rect x="198" y="26" width="94" height="16" rx="3" fill="#22C55E" fill-opacity=".28"/><text x="245" y="37" text-anchor="middle" fill="#22C55E" font-size="8.5" font-weight="700">부서 × 월별 합계</text>
-      <rect x="198" y="48" width="28" height="44" rx="3" fill="var(--svg-cell)"/>
-      <rect x="230" y="48" width="62" height="44" rx="3" fill="#22C55E" fill-opacity=".12"/>
-    </svg>`,
-    'EX-39': `<svg viewBox="0 0 320 120">
-      <rect x="18" y="18" width="96" height="84" rx="6" fill="var(--svg-panel)" stroke="#F87171" stroke-opacity=".5"/>
-      <rect x="26" y="28" width="42" height="64" rx="3" fill="#F87171" fill-opacity=".16" stroke="#F87171"/><text x="47" y="63" text-anchor="middle" fill="#F87171" font-size="9" font-weight="700">병합</text>
-      <rect x="72" y="28" width="34" height="30" rx="2" fill="var(--svg-cell)"/><rect x="72" y="62" width="34" height="30" rx="2" fill="var(--svg-cell)"/>
-      <rect x="122" y="44" width="76" height="30" rx="7" fill="#22C55E"/><text x="160" y="62" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="9" font-weight="800">Ctrl+G =↑</text>
-      <rect x="206" y="18" width="96" height="84" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-      <rect x="214" y="28" width="42" height="30" rx="3" fill="#22C55E" fill-opacity=".2" stroke="#22C55E"/><text x="235" y="46" text-anchor="middle" fill="#22C55E" font-size="8.5" font-weight="700">총무</text>
-      <rect x="214" y="62" width="42" height="30" rx="3" fill="#22C55E" fill-opacity=".2" stroke="#22C55E"/><text x="235" y="80" text-anchor="middle" fill="#22C55E" font-size="8.5" font-weight="700">총무</text>
-      <rect x="260" y="28" width="34" height="30" rx="2" fill="var(--svg-cell)"/><rect x="260" y="62" width="34" height="30" rx="2" fill="var(--svg-cell)"/>
-    </svg>`,
-    'EX-55': `<svg viewBox="0 0 320 120">
-      <rect x="22" y="22" width="54" height="76" rx="4" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="80" y="22" width="32" height="76" rx="4" fill="#F87171" fill-opacity=".16" stroke="#F87171" stroke-dasharray="3 2"/>
-      <text x="96" y="64" text-anchor="middle" fill="#F87171" font-size="8.5" font-weight="700">잘림</text>
-      <rect x="128" y="45" width="64" height="28" rx="7" fill="#22C55E"/><text x="160" y="63" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="10" font-weight="800">Ctrl+P</text>
-      <rect x="214" y="20" width="76" height="80" rx="5" fill="var(--svg-panel)" stroke="#22C55E" stroke-width="1.8"/>
-      <rect x="224" y="34" width="56" height="48" rx="3" fill="#22C55E" fill-opacity=".18" stroke="#22C55E"/>
-      <text x="252" y="62" text-anchor="middle" fill="#22C55E" font-size="9.5" font-weight="800">A4 1장</text>
-    </svg>`,
-    'EX-65': `<svg viewBox="0 0 320 120">
-      <rect x="28" y="16" width="264" height="88" rx="7" fill="var(--svg-panel)" stroke="#22C55E"/>
-      ${[0,1,2].map(i=>{const y=32+i*24;const pts=i===0?'178,42 204,34 230,38 256,26 276,30':i===1?'178,60 204,68 230,54 256,62 276,50':'178,88 204,80 230,84 256,74 276,72';return `<text x="44" y="${y+6}" fill="var(--svg-text)" font-size="10">지사 ${i+1}</text><text x="116" y="${y+6}" fill="var(--svg-muted)" font-family="monospace" font-size="9.5">120 · 145 · 180</text><rect x="172" y="${y-8}" width="110" height="18" rx="3" fill="var(--svg-cell)"/><polyline points="${pts}" fill="none" stroke="#22C55E" stroke-width="2"/><circle cx="276" cy="${pts.split(' ').pop().split(',')[1]}" r="2.8" fill="#F59E0B"/>`;}).join('')}
-    </svg>`,
-
-    /* --- HWP HERO SVGs --- */
-    'HW-04': `<svg viewBox="0 0 320 120">
-      <rect x="20" y="22" width="100" height="76" rx="5" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="26" y="28" width="28" height="22" fill="#3B82F6" fill-opacity=".2" stroke="#3B82F6"/>
-      <rect x="56" y="28" width="28" height="22" fill="#3B82F6" fill-opacity=".2" stroke="#3B82F6"/>
-      <rect x="86" y="28" width="28" height="22" fill="#3B82F6" fill-opacity=".2" stroke="#3B82F6"/>
-      <rect x="26" y="54" width="88" height="36" fill="var(--svg-cell)"/>
-      <rect x="134" y="45" width="52" height="28" rx="7" fill="#3B82F6"/><text x="160" y="63" text-anchor="middle" fill="#fff" font-family="monospace" font-size="11" font-weight="800">M</text>
-      <rect x="200" y="22" width="100" height="76" rx="5" fill="var(--svg-panel)" stroke="#3B82F6"/>
-      <rect x="206" y="28" width="88" height="22" fill="#3B82F6" fill-opacity=".3" stroke="#3B82F6"/><text x="250" y="43" text-anchor="middle" fill="#3B82F6" font-size="9.5" font-weight="800">병합 완료</text>
-      <rect x="206" y="54" width="88" height="36" fill="var(--svg-cell)"/>
-    </svg>`,
-    'HW-10': `<svg viewBox="0 0 320 120">
-      <rect x="22" y="24" width="96" height="72" rx="5" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="28" y="30" width="56" height="60" fill="#F87171" fill-opacity=".16" stroke="#F87171"/>
-      <rect x="86" y="30" width="26" height="60" fill="var(--svg-cell)"/>
-      <rect x="128" y="45" width="64" height="28" rx="7" fill="#3B82F6"/><text x="160" y="63" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9.5" font-weight="800">Alt+←</text>
-      <rect x="202" y="24" width="96" height="72" rx="5" fill="var(--svg-panel)" stroke="#3B82F6"/>
-      <rect x="208" y="30" width="38" height="60" fill="#3B82F6" fill-opacity=".2" stroke="#3B82F6"/>
-      <rect x="248" y="30" width="44" height="60" fill="var(--svg-cell)"/>
-      <text x="250" y="108" text-anchor="middle" fill="#3B82F6" font-size="9" font-weight="700">표 전체 폭 고정 ✓</text>
-    </svg>`,
-    'HW-11': `<svg viewBox="0 0 320 120">
-      <rect x="22" y="24" width="96" height="72" fill="var(--svg-panel)" stroke="var(--svg-muted)" stroke-width="1.5"/>
-      <line x1="22" y1="48" x2="118" y2="48" stroke="var(--svg-muted)"/><line x1="22" y1="72" x2="118" y2="72" stroke="var(--svg-muted)"/>
-      <line x1="70" y1="24" x2="70" y2="96" stroke="var(--svg-muted)"/>
-      <rect x="134" y="45" width="52" height="28" rx="7" fill="#3B82F6"/><text x="160" y="63" text-anchor="middle" fill="#fff" font-family="monospace" font-size="11" font-weight="800">L</text>
-      <rect x="202" y="24" width="96" height="24" fill="#3B82F6" fill-opacity=".18"/>
-      <line x1="202" y1="24" x2="298" y2="24" stroke="#3B82F6" stroke-width="3"/>
-      <line x1="202" y1="48" x2="298" y2="48" stroke="#3B82F6" stroke-width="1.5"/>
-      <line x1="202" y1="51" x2="298" y2="51" stroke="#3B82F6" stroke-width="1.5"/>
-      <line x1="202" y1="74" x2="298" y2="74" stroke="var(--svg-stroke)"/>
-      <line x1="202" y1="96" x2="298" y2="96" stroke="#3B82F6" stroke-width="3"/>
-      <text x="250" y="111" text-anchor="middle" fill="#3B82F6" font-size="9" font-weight="700">좌우 선 없음 · 0.4mm</text>
-    </svg>`,
-    'HW-15': `<svg viewBox="0 0 320 120">
-      <rect x="20" y="18" width="46" height="84" rx="4" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="24" y="24" width="38" height="12" fill="#3B82F6" opacity=".6"/>
-      <rect x="72" y="18" width="46" height="84" rx="4" fill="var(--svg-panel)" stroke="#F87171"/>
-      <text x="95" y="34" text-anchor="middle" fill="#F87171" font-size="8">제목없음</text>
-      <rect x="130" y="45" width="60" height="28" rx="7" fill="#3B82F6"/><text x="160" y="63" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">P 제목셀</text>
-      <rect x="202" y="18" width="46" height="84" rx="4" fill="var(--svg-panel)" stroke="#3B82F6"/>
-      <rect x="206" y="24" width="38" height="12" fill="#3B82F6"/>
-      <rect x="254" y="18" width="46" height="84" rx="4" fill="var(--svg-panel)" stroke="#10B981"/>
-      <rect x="258" y="24" width="38" height="12" fill="#10B981"/>
-      <text x="277" y="54" text-anchor="middle" fill="#10B981" font-size="8" font-weight="700">자동반복</text>
-    </svg>`,
-    'HW-19': `<svg viewBox="0 0 320 120">
-      <rect x="18" y="22" width="102" height="76" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <line x1="28" y1="42" x2="110" y2="42" stroke="var(--svg-text)" stroke-width="3.5" stroke-linecap="round"/>
-      <rect x="28" y="54" width="24" height="14" rx="3" fill="#F87171" fill-opacity=".24" stroke="#F87171"/>
-      <text x="40" y="64" text-anchor="middle" fill="#F87171" font-size="8.5" font-weight="700">한다.</text>
-      <rect x="128" y="45" width="64" height="28" rx="7" fill="#3B82F6"/><text x="160" y="63" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9" font-weight="800">Alt+⇧+N</text>
-      <rect x="200" y="22" width="102" height="76" rx="6" fill="var(--svg-panel)" stroke="#3B82F6"/>
-      <line x1="210" y1="54" x2="292" y2="54" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
-      <text x="251" y="78" text-anchor="middle" fill="#10B981" font-size="9.5" font-weight="700">1줄로 깔끔 정리 ✓</text>
-    </svg>`,
-    'HW-24': `<svg viewBox="0 0 320 120">
-      <rect x="18" y="20" width="102" height="80" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <text x="26" y="42" fill="var(--svg-text)" font-size="9.5">1. 가나다라마바</text>
-      <text x="26" y="58" fill="#F87171" font-size="9.5">사아자차카타</text>
-      <text x="26" y="84" fill="var(--svg-muted)" font-size="8.5">기호 밑으로 밀림</text>
-      <rect x="128" y="45" width="64" height="28" rx="7" fill="#3B82F6"/><text x="160" y="63" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9.5" font-weight="800">⇧+Tab</text>
-      <rect x="200" y="20" width="102" height="80" rx="6" fill="var(--svg-panel)" stroke="#3B82F6"/>
-      <text x="208" y="42" fill="var(--svg-text)" font-size="9.5">1. 가나다라마바</text>
-      <text x="220" y="58" fill="#10B981" font-size="9.5" font-weight="700">사아자차카타</text>
-      <line x1="219" y1="30" x2="219" y2="66" stroke="#10B981" stroke-dasharray="2 2"/>
-    </svg>`,
-    'HW-35': `<svg viewBox="0 0 320 120">
-      <rect x="22" y="22" width="38" height="74" rx="4" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="68" y="22" width="38" height="74" rx="4" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="118" y="44" width="64" height="30" rx="7" fill="#3B82F6"/><text x="150" y="62" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">구역+F7</text>
-      <rect x="192" y="22" width="30" height="74" rx="4" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="228" y="38" width="48" height="40" rx="4" fill="#3B82F6" fill-opacity=".24" stroke="#3B82F6" stroke-width="1.8"/><text x="252" y="61" text-anchor="middle" fill="#3B82F6" font-size="9" font-weight="800">가로</text>
-      <rect x="282" y="22" width="24" height="74" rx="4" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-    </svg>`,
-
-    /* --- WINDOWS HERO SVGs --- */
-    'WIN-01': `<svg viewBox="0 0 320 120">
-      <rect x="20" y="18" width="100" height="74" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="30" y="28" width="52" height="38" rx="3" fill="var(--svg-cell)" stroke="var(--svg-muted)"/>
-      <rect x="54" y="42" width="54" height="38" rx="3" fill="var(--svg-cell)" stroke="#F87171"/>
-      <rect x="128" y="42" width="64" height="28" rx="7" fill="#06B6D4"/><text x="160" y="60" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="9.5" font-weight="800">Win+←→</text>
-      <rect x="200" y="18" width="100" height="74" rx="6" fill="var(--svg-panel)" stroke="#06B6D4"/>
-      <rect x="206" y="24" width="42" height="62" rx="3" fill="#06B6D4" fill-opacity=".25" stroke="#06B6D4"/>
-      <rect x="252" y="24" width="42" height="29" rx="3" fill="#10B981" fill-opacity=".25" stroke="#10B981"/>
-      <rect x="252" y="57" width="42" height="29" rx="3" fill="#38BDF8" fill-opacity=".25" stroke="#38BDF8"/>
-    </svg>`,
-    'WIN-02': `<svg viewBox="0 0 320 120">
-      <rect x="24" y="24" width="108" height="72" rx="6" fill="var(--svg-panel)" stroke="#06B6D4"/>
-      <text x="78" y="52" text-anchor="middle" fill="#06B6D4" font-size="10.5" font-weight="800">데스크톱 1</text>
-      <text x="78" y="70" text-anchor="middle" fill="var(--svg-muted)" font-size="9">보고서 · 엑셀</text>
-      <path d="M140 60 H180 M174 54 L180 60 L174 66 M146 54 L140 60 L146 66" fill="none" stroke="#06B6D4" stroke-width="2"/>
-      <rect x="188" y="24" width="108" height="72" rx="6" fill="var(--svg-panel)" stroke="#10B981"/>
-      <text x="242" y="52" text-anchor="middle" fill="#10B981" font-size="10.5" font-weight="800">데스크톱 2</text>
-      <text x="242" y="70" text-anchor="middle" fill="var(--svg-muted)" font-size="9">메신저 · 웹</text>
-    </svg>`,
-    'WIN-12': `<svg viewBox="0 0 320 120">
-      <rect x="22" y="24" width="94" height="72" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="32" y="46" width="74" height="22" rx="4" fill="var(--svg-cell)"/><text x="69" y="60" text-anchor="middle" fill="var(--svg-muted)" font-size="9">마지막 1개만</text>
-      <rect x="128" y="45" width="64" height="28" rx="7" fill="#06B6D4"/><text x="160" y="63" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="10.5" font-weight="800">Win+V</text>
-      <rect x="204" y="14" width="96" height="92" rx="7" fill="var(--svg-panel)" stroke="#06B6D4"/>
-      <rect x="212" y="22" width="80" height="20" rx="4" fill="#06B6D4" fill-opacity=".22"/><text x="220" y="35" fill="#06B6D4" font-size="8.5" font-weight="700">📌 고정 문구</text>
-      <rect x="212" y="47" width="80" height="20" rx="4" fill="var(--svg-cell)"/><text x="220" y="60" fill="var(--svg-text)" font-size="8.5">이전 복사 #2</text>
-      <rect x="212" y="72" width="80" height="20" rx="4" fill="var(--svg-cell)"/><text x="220" y="85" fill="var(--svg-muted)" font-size="8.5">캡처 이미지 #3</text>
-    </svg>`,
-    'WIN-13': `<svg viewBox="0 0 320 120">
-      <rect x="24" y="16" width="272" height="88" rx="7" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="24" y="16" width="272" height="88" rx="7" fill="#000" opacity=".28"/>
-      <rect x="86" y="32" width="148" height="56" rx="4" fill="#06B6D4" fill-opacity=".18" stroke="#06B6D4" stroke-width="2" stroke-dasharray="5 3"/>
-      <text x="160" y="64" text-anchor="middle" fill="#06B6D4" font-family="monospace" font-size="11" font-weight="800">Win + Shift + S</text>
-    </svg>`,
-    'WIN-47': `<svg viewBox="0 0 320 120">
-      <rect x="20" y="24" width="96" height="62" rx="5" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="34" y="34" width="54" height="40" rx="3" fill="var(--svg-cell)" stroke="#06B6D4" stroke-dasharray="3 2"/>
-      <path d="M124 55 H194 M186 48 L195 55 L186 62" fill="none" stroke="#06B6D4" stroke-width="2.5"/>
-      <text x="160" y="44" text-anchor="middle" fill="#06B6D4" font-family="monospace" font-size="9" font-weight="700">Win+⇧+→</text>
-      <rect x="204" y="24" width="96" height="62" rx="5" fill="var(--svg-panel)" stroke="#06B6D4"/>
-      <rect x="220" y="34" width="64" height="40" rx="3" fill="#06B6D4" fill-opacity=".28" stroke="#06B6D4"/>
-      <text x="252" y="58" text-anchor="middle" fill="#06B6D4" font-size="9.5" font-weight="800">순간 이동</text>
-    </svg>`,
-    'WIN-48': `<svg viewBox="0 0 320 120">
-      <rect x="20" y="20" width="96" height="80" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <text x="68" y="48" text-anchor="middle" fill="var(--svg-muted)" font-size="9.5">이미지 속 표</text>
-      <rect x="32" y="58" width="72" height="28" rx="3" fill="var(--svg-cell)" stroke="var(--svg-stroke)"/>
-      <rect x="128" y="45" width="64" height="28" rx="7" fill="#06B6D4"/><text x="160" y="63" text-anchor="middle" fill="#09090B" font-size="10" font-weight="800">OCR 추출</text>
-      <rect x="204" y="20" width="96" height="80" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-      <text x="252" y="48" text-anchor="middle" fill="#22C55E" font-size="9.5" font-weight="700">텍스트·엑셀표</text>
-      <text x="252" y="72" text-anchor="middle" fill="var(--svg-text)" font-family="monospace" font-size="10">Ctrl+V 완료</text>
-    </svg>`
-  };
-  if (hero[id]) return hero[id];
-
-  /* --- 13-PATTERN SMART DYNAMIC SVG ENGINE --- */
-  const dt = item.diagramType || '';
-  const bfShort = escHtml(shortText(item.before, 16));
-  const afShort = escHtml(shortText(item.after, 16));
-
-  // Pattern A: Excel Spreadsheet / Formula / Data / Chart / Print
-  if (item.tab === 'excel') {
-    if (dt === '엑셀 수식·조회') {
-      return `<svg viewBox="0 0 320 120">
-        <rect x="18" y="18" width="104" height="84" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-        <rect x="24" y="24" width="92" height="15" rx="2" fill="var(--svg-cell)"/><text x="70" y="34" text-anchor="middle" fill="var(--svg-muted)" font-size="8.5">Before · 원데이터</text>
-        <rect x="24" y="44" width="44" height="18" rx="2" fill="var(--svg-cell)"/><rect x="72" y="44" width="44" height="18" rx="2" fill="var(--svg-cell)"/>
-        <rect x="24" y="66" width="92" height="24" rx="3" fill="var(--svg-bg)"/><text x="70" y="81" text-anchor="middle" fill="var(--svg-muted)" font-size="8">${bfShort}</text>
-        <rect x="128" y="44" width="66" height="30" rx="7" fill="#22C55E"/><text x="161" y="62" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="8.5" font-weight="800">${escHtml(shortText(keyBadge,11))}</text>
-        <rect x="200" y="18" width="102" height="84" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-        <rect x="206" y="24" width="90" height="15" rx="2" fill="#22C55E" fill-opacity=".22"/><text x="251" y="34" text-anchor="middle" fill="#22C55E" font-size="8.5" font-weight="700">fx 자동 산출</text>
-        <rect x="206" y="46" width="90" height="46" rx="4" fill="#22C55E" fill-opacity=".1"/><text x="251" y="72" text-anchor="middle" fill="#22C55E" font-size="8.5" font-weight="700">${afShort}</text>
-      </svg>`;
+  if (id === 'EX-01') {
+    fxCell = isB ? 'A1' : 'A500'; fxText = isB ? '연번' : '499';
+    inner = isB
+      ? `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+         <tr><td class="rh">1</td><td class="act">연번</td><td class="hdr">사업명</td><td class="hdr">예산</td></tr>
+         <tr><td class="rh">2</td><td>1</td><td>낙동강 상류</td><td>30.9억</td></tr>
+         <tr><td class="rh">3</td><td>2</td><td>낙동강 하류</td><td>25.3억</td></tr></table>`
+      : `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+         <tr><td class="rh">498</td><td>497</td><td>영산강 권역</td><td>12.6억</td></tr>
+         <tr><td class="rh">499</td><td>498</td><td>소양호 권역</td><td>7.0억</td></tr>
+         <tr><td class="rh">500</td><td class="act ok">499 (끝!)</td><td>합계 직전</td><td>91.4억</td></tr></table>`;
+  } else if (id === 'EX-02' || id === 'EX-03' || id === 'EX-04' || id === 'EX-09') {
+    fxCell = id === 'EX-04' ? '2:2' : 'B1:B4';
+    fxText = isB ? '단일 셀 선택 상태' : `${k} 적용 완료`;
+    const cls = isB ? '' : 'sel';
+    if (id === 'EX-09') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td class="rh">1</td><td class="${isB?'sel':'act ok'}">부서 소계</td><td class="${isB?'sel':'ok'}">450,000</td><td>보임</td></tr>
+        ${isB ? '<tr><td class="rh" style="color:#DC2626">2~4</td><td class="err" colspan="3">(숨긴 행까지 덮어쓰기 위험!)</td></tr>'
+               : '<tr><td class="rh" style="background:#DCFCE7">5</td><td class="act ok">총계</td><td class="ok">900,000</td><td>숨김 제외 ✓</td></tr>'}
+        <tr><td class="rh">6</td><td>비고</td><td>요약만 복사</td><td></td></tr></table>`;
+    } else if (id === 'EX-04') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td class="rh">1</td><td class="hdr">품목</td><td class="hdr">수량</td><td class="hdr">금액</td></tr>
+        <tr><td class="rh" style="${isB?'':'background:#217346;color:#fff'}">2</td><td class="${cls}">드론 장비</td><td class="${isB?'act':'act sel'}">10</td><td class="${cls}">231.2백만</td></tr>
+        <tr><td class="rh">3</td><td>차량 임차</td><td>10</td><td>132.0백만</td></tr></table>`;
+    } else {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td class="rh">1</td><td class="${id==='EX-03'&&!isB?'sel hdr':'hdr'}">품목</td><td class="${isB?'act hdr':'act sel hdr'}">단가</td><td class="${id==='EX-03'&&!isB?'sel hdr':'hdr'}">비고</td></tr>
+        <tr><td class="rh">2</td><td class="${id==='EX-03'?cls:''}">A사업</td><td class="${cls}">10,000</td><td class="${id==='EX-03'?cls:''}">확정</td></tr>
+        <tr><td class="rh">3</td><td class="${id==='EX-03'?cls:''}">B사업</td><td class="${cls}">25,000</td><td class="${id==='EX-03'?cls:''}">확정</td></tr></table>`;
     }
-    if (dt === '엑셀 차트·시각화') {
-      return `<svg viewBox="0 0 320 120">
-        <rect x="20" y="18" width="96" height="84" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-        <text x="68" y="42" text-anchor="middle" fill="var(--svg-muted)" font-family="monospace" font-size="9">95% / 60%</text>
-        <text x="68" y="62" text-anchor="middle" fill="var(--svg-muted)" font-family="monospace" font-size="9">120 / 450</text>
-        <text x="68" y="84" text-anchor="middle" fill="var(--svg-muted)" font-size="8.5">숫자만 나열</text>
-        <rect x="124" y="44" width="68" height="30" rx="7" fill="#22C55E"/><text x="158" y="62" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="8.5" font-weight="800">${escHtml(shortText(keyBadge,11))}</text>
-        <rect x="200" y="18" width="100" height="84" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-        <rect x="214" y="64" width="16" height="26" rx="2" fill="#22C55E" opacity=".5"/>
-        <rect x="236" y="46" width="16" height="44" rx="2" fill="#22C55E" opacity=".8"/>
-        <rect x="258" y="30" width="16" height="60" rx="2" fill="#22C55E"/>
-        <circle cx="282" cy="36" r="5" fill="#F59E0B"/>
-      </svg>`;
+  } else if (id === 'EX-05' || id === 'EX-06' || id === 'EX-12' || id === 'EX-44') {
+    fxCell = id === 'EX-06' ? 'C2:C4' : 'A2';
+    fxText = isB ? '수작업 입력 전' : (id === 'EX-06' ? '확인완료 (Ctrl+Enter)' : k);
+    if (id === 'EX-05') {
+      inner = isB
+        ? `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rh">1</td><td>A사업</td><td>100</td></tr><tr><td class="rh">2</td><td class="act">B사업</td><td>200</td></tr><tr><td class="rh">3</td><td>C사업</td><td>300</td></tr></table>`
+        : `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rh">1</td><td>A사업</td><td>100</td></tr><tr><td class="rh" style="background:#DCFCE7">2</td><td class="ok" colspan="2">+ 새 빈 행 삽입됨</td></tr><tr><td class="rh">3</td><td>B사업</td><td>200</td></tr></table>`;
+    } else if (id === 'EX-06') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td class="rh">2</td><td>대구청</td><td>30.9억</td><td class="${isB?'sel':'ok'}">${isB?'(빈칸)':'확인완료'}</td></tr>
+        <tr><td class="rh">3</td><td>낙동강청</td><td>25.3억</td><td class="${isB?'sel':'ok'}">${isB?'(빈칸)':'확인완료'}</td></tr>
+        <tr><td class="rh">4</td><td>금강청</td><td>15.5억</td><td class="${isB?'sel':'ok'}">${isB?'(빈칸)':'확인완료'}</td></tr></table>`;
+    } else {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td class="rh">1</td><td class="hdr">연번</td><td class="hdr">1월</td><td class="hdr">2월</td></tr>
+        <tr><td class="rh">2</td><td class="ok">1</td><td>=SUM(B3:B5)</td><td class="${isB?'':'ok'}">${isB?'(빈칸)':'=SUM(C3:C5)'}</td></tr>
+        <tr><td class="rh">3</td><td class="${isB?'':'ok'}">${isB?'(드래그 필요)':'2 ··· 1000'}</td><td>120</td><td class="${isB?'':'ok'}">${isB?'':'자동 채움 ✓'}</td></tr></table>`;
     }
-    if (dt === '엑셀 인쇄·레이아웃') {
-      return `<svg viewBox="0 0 320 120">
-        <rect x="20" y="20" width="96" height="80" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-        <rect x="30" y="30" width="76" height="58" rx="3" fill="var(--svg-cell)" stroke="#F87171" stroke-dasharray="3 2"/>
-        <text x="68" y="62" text-anchor="middle" fill="var(--svg-muted)" font-size="8.5">${bfShort}</text>
-        <rect x="124" y="44" width="68" height="30" rx="7" fill="#22C55E"/><text x="158" y="62" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="8.5" font-weight="800">${escHtml(shortText(keyBadge,11))}</text>
-        <rect x="200" y="20" width="100" height="80" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-        <rect x="210" y="30" width="80" height="58" rx="3" fill="#22C55E" fill-opacity=".16" stroke="#22C55E"/>
-        <text x="250" y="62" text-anchor="middle" fill="#22C55E" font-size="8.5" font-weight="700">${afShort}</text>
-      </svg>`;
+  } else if (id === 'EX-08' || id === 'EX-11' || id === 'EX-16' || id === 'EX-17' || id === 'EX-18' || id === 'EX-30') {
+    if (id === 'EX-08') {
+      fxCell = 'E2'; fxText = isB ? '=A2+B2 (노란 서식 포함)' : '500 (순수 값만 복사됨)';
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>E (붙여넣기)</th></tr>
+        <tr><td class="rh">1</td><td class="hdr">국비</td><td class="hdr">기금</td><td class="hdr">결과값</td></tr>
+        <tr><td class="rh">2</td><td>300</td><td>200</td><td class="${isB?'warn':'act ok'}">${isB?'=A2+B2 (서식)':'500'}</td></tr>
+        <tr><td class="rh">3</td><td>150</td><td>100</td><td>${isB?'참조 깨짐 위험':'수식 제거 ✓'}</td></tr></table>`;
+    } else if (id === 'EX-17') {
+      fxCell = 'C3'; fxText = isB ? '200000' : '수식 전체 보기 모드 (Ctrl + `)';
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C (합계)</th></tr>
+        <tr><td class="rh">2</td><td>15,000</td><td>10</td><td class="${isB?'':'ok'}">${isB?'150,000':'=A2*B2'}</td></tr>
+        <tr><td class="rh">3</td><td>20,000</td><td>10</td><td class="${isB?'':'err'}">${isB?'200,000':'200000 (수기!)'}</td></tr>
+        <tr><td class="rh">4</td><td>소계</td><td></td><td class="${isB?'':'ok'}">${isB?'350,000':'=SUM(C2:C3)'}</td></tr></table>`;
+    } else if (id === 'EX-30') {
+      fxCell = 'C3'; fxText = isB ? '=VLOOKUP(A3,$E$2:$F$9,2,0)' : '=IFERROR(VLOOKUP(...),"미등록")';
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C (단가)</th></tr>
+        <tr><td class="rh">2</td><td>P01</td><td>비닐덮개</td><td>5,000</td></tr>
+        <tr><td class="rh">3</td><td>P99</td><td>신규품목</td><td class="${isB?'err':'act ok'}">${isB?'#N/A':'미등록'}</td></tr>
+        <tr><td class="rh">4</td><td>P02</td><td>안전조끼</td><td>12,000</td></tr></table>`;
+    } else if (id === 'EX-11') {
+      fxCell = 'A1'; fxText = '단가(원) ↵ (부가세포함)';
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th></tr>
+        <tr><td class="rh">1</td><td class="act" style="${isB?'':'white-space:normal;line-height:1.25'}">${isB?'단가(원)부가세포함(길게 넘침)':'단가(원)<br/>(부가세포함)'}</td><td class="hdr">수량</td></tr>
+        <tr><td class="rh">2</td><td>55,000</td><td>12</td></tr></table>`;
+    } else {
+      fxCell = 'C2'; fxText = isB ? '2026-12-31 직접 타이핑 / 1줄 잘림' : item.copy;
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td class="rh">1</td><td class="hdr">항목</td><td class="hdr">기준</td><td class="hdr">적용</td></tr>
+        <tr><td class="rh">2</td><td>작성일</td><td>${isB?'수동 입력':'고정 값'}</td><td class="${isB?'':'act ok'}">${isB?'(빈칸)':'2026-12-31'}</td></tr>
+        <tr><td class="rh">3</td><td>수식창</td><td>${isB?'1줄 잘림':'3줄 확장'}</td><td class="${isB?'':'ok'}">${isB?'...':'전체 편집 ✓'}</td></tr></table>`;
     }
-    // Default Excel Grid (셀·단축키 / 데이터·필터)
-    return `<svg viewBox="0 0 320 120">
-      <rect x="18" y="18" width="102" height="84" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="18" y="18" width="102" height="16" rx="4" fill="var(--svg-cell)"/>
-      <text x="42" y="29" fill="var(--svg-muted)" font-family="monospace" font-size="8.5">A</text><text x="72" y="29" fill="var(--svg-muted)" font-family="monospace" font-size="8.5">B</text><text x="100" y="29" fill="var(--svg-muted)" font-family="monospace" font-size="8.5">C</text>
-      <line x1="56" y1="34" x2="56" y2="102" stroke="var(--svg-stroke)"/><line x1="88" y1="34" x2="88" y2="102" stroke="var(--svg-stroke)"/>
-      <line x1="18" y1="56" x2="120" y2="56" stroke="var(--svg-stroke)"/><line x1="18" y1="78" x2="120" y2="78" stroke="var(--svg-stroke)"/>
-      <rect x="22" y="37" width="32" height="16" rx="2" fill="#F87171" fill-opacity=".2" stroke="#F87171"/>
-      <rect x="128" y="45" width="66" height="28" rx="7" fill="#22C55E"/><text x="161" y="62" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="8.5" font-weight="800">${escHtml(shortText(keyBadge,11))}</text>
-      <rect x="202" y="18" width="100" height="84" rx="6" fill="var(--svg-panel)" stroke="#22C55E"/>
-      <rect x="202" y="18" width="100" height="16" rx="4" fill="#22C55E" fill-opacity=".22"/>
-      <text x="252" y="29" text-anchor="middle" fill="#22C55E" font-size="8.5" font-weight="700">적용 결과</text>
-      <rect x="210" y="42" width="84" height="50" rx="4" fill="#22C55E" fill-opacity=".12" stroke="#22C55E" stroke-opacity=".5"/>
-      <text x="252" y="70" text-anchor="middle" fill="var(--svg-text)" font-size="8.5" font-weight="600">${afShort}</text>
-    </svg>`;
+  } else if (id === 'EX-25' || id === 'EX-26' || id === 'EX-27' || id === 'EX-28' || id === 'EX-29' || id === 'EX-31' || id === 'EX-32' || id === 'EX-33' || id === 'EX-66') {
+    fxCell = 'B2'; fxText = isB ? '(수식 입력 전)' : item.copy;
+    if (id === 'EX-26' || id === 'EX-27') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A(코드)</th><th>B(단가)</th><th>E(단가)</th><th>F(코드)</th></tr>
+        <tr><td class="rh">2</td><td class="hdr">P01</td><td class="${isB?'warn':'act ok'}">${isB?'?':'5,000'}</td><td class="${isB?'':'ok'}">5,000</td><td class="sel">P01</td></tr>
+        <tr><td class="rh">3</td><td>P02</td><td class="${isB?'':'ok'}">${isB?'':'8,500'}</td><td>8,500</td><td>P02</td></tr>
+        <tr><td class="rh">4</td><td>P09</td><td class="${isB?'':'ok'}">${isB?'':'미등록'}</td><td colspan="2" style="color:#64748B">← 역방향 조회 ✓</td></tr></table>`;
+    } else if (id === 'EX-25') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B(1월)</th><th>C(2월)</th><th>D(합계)</th></tr>
+        <tr><td class="rh">2</td><td>영남</td><td>100</td><td>200</td><td class="${isB?'sel':'act ok'}">${isB?'':'300'}</td></tr>
+        <tr><td class="rh">3</td><td>호남</td><td>50</td><td>50</td><td class="${isB?'sel':'ok'}">${isB?'':'100'}</td></tr>
+        <tr><td class="rh">4</td><td class="hdr">총계</td><td class="${isB?'':'ok'}">${isB?'':'150'}</td><td class="${isB?'':'ok'}">${isB?'':'250'}</td><td class="${isB?'':'ok'}">${isB?'':'400'}</td></tr></table>`;
+    } else {
+      showTabs = (id === 'EX-31' || id === 'EX-66');
+      inner = `<table class="xl-tbl"><tr><th></th><th>A(부서)</th><th>B(월)</th><th>C(집계)</th></tr>
+        <tr><td class="rh">2</td><td>총무팀</td><td>3월</td><td class="${isB?'':'act ok'}">${isB?'원장 분산':shortText(item.after, 13)}</td></tr>
+        <tr><td class="rh">3</td><td>기획팀</td><td>3월</td><td>150,000</td></tr>
+        <tr><td class="rh">4</td><td class="hdr">결과</td><td colspan="2" class="${isB?'':'ok'}">${isB?'수동 계산':'함수 자동 연동 ✓'}</td></tr></table>`;
+    }
+  } else if (id === 'EX-34' || id === 'EX-35' || id === 'EX-36' || id === 'EX-37' || id === 'EX-38' || id === 'EX-39' || id === 'EX-40' || id === 'EX-41' || id === 'EX-42' || id === 'EX-43' || id === 'EX-22' || id === 'EX-63' || id === 'EX-64') {
+    fxCell = 'A1'; fxText = isB ? '정리 전 원데이터' : item.copy;
+    if (id === 'EX-34' || id === 'EX-35') {
+      const flt = isB && id === 'EX-34' ? '' : '<span class="xl-flt">▼</span>';
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td class="rh">1</td><td class="hdr">부서${flt}</td><td class="hdr">월${flt}</td><td class="hdr">집행액${flt}</td></tr>
+        <tr><td class="rh">2</td><td>영남지사</td><td>3월</td><td>30.9억</td></tr>
+        ${isB && id === 'EX-35' ? '<tr><td class="rh" style="color:#2563EB">7</td><td class="warn" colspan="3">필터 걸림 (나머지 행 숨김)</td></tr>'
+          : '<tr><td class="rh">3</td><td>중부지사</td><td>3월</td><td>15.5억</td></tr>'}</table>`;
+    } else if (id === 'EX-36') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td class="rh">1</td><td class="${isB?'':'tbl-blue'}">부서</td><td class="${isB?'':'tbl-blue'}">건수</td><td class="${isB?'':'tbl-blue'}">금액</td></tr>
+        <tr><td class="rh">2</td><td class="${isB?'':'tbl-zebra'}">영남</td><td class="${isB?'':'tbl-zebra'}">50</td><td class="${isB?'':'tbl-zebra'}">30.9억</td></tr>
+        <tr><td class="rh">3</td><td>호남</td><td>26</td><td>12.6억</td></tr></table>`;
+    } else if (id === 'EX-37') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A (원본)</th><th>B (빠른 채우기)</th></tr>
+        <tr><td class="rh">2</td><td>010-1234-5678</td><td class="ok">010-****-5678</td></tr>
+        <tr><td class="rh">3</td><td>010-9876-5432</td><td class="${isB?'act':'ok'}">${isB?'(빈칸)':'010-****-5432'}</td></tr>
+        <tr><td class="rh">4</td><td>010-5555-1212</td><td class="${isB?'':'ok'}">${isB?'(빈칸)':'010-****-1212'}</td></tr></table>`;
+    } else if (id === 'EX-38') {
+      inner = isB
+        ? `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+           <tr><td class="rh">2</td><td>영남</td><td>3월</td><td>120</td></tr>
+           <tr><td class="rh">3</td><td>호남</td><td>3월</td><td>80</td></tr>
+           <tr><td class="rh">4</td><td>영남</td><td>4월</td><td>150</td></tr></table>`
+        : `<table class="xl-tbl"><tr><th></th><th>행 레이블</th><th>3월</th><th>4월</th><th>총합계</th></tr>
+           <tr><td class="rh">2</td><td class="tbl-blue">영남</td><td>120</td><td>150</td><td class="ok">270</td></tr>
+           <tr><td class="rh">3</td><td class="tbl-blue">호남</td><td>80</td><td>90</td><td class="ok">170</td></tr>
+           <tr><td class="rh">4</td><td class="hdr">총합계</td><td class="hdr">200</td><td class="hdr">240</td><td class="ok">440</td></tr></table>`;
+    } else if (id === 'EX-39') {
+      inner = isB
+        ? `<table class="xl-tbl"><tr><th></th><th>A (병합)</th><th>B (항목)</th><th>C (금액)</th></tr>
+           <tr><td class="rh">2</td><td rowspan="2" class="err" style="text-align:center">총무팀<br/>(병합)</td><td>여비</td><td>100</td></tr>
+           <tr><td class="rh">3</td><td>임차료</td><td>200</td></tr></table>`
+        : `<table class="xl-tbl"><tr><th></th><th>A (채움)</th><th>B (항목)</th><th>C (금액)</th></tr>
+           <tr><td class="rh">2</td><td class="ok">총무팀</td><td>여비</td><td>100</td></tr>
+           <tr><td class="rh">3</td><td class="act ok">총무팀</td><td>임차료</td><td>200</td></tr></table>`;
+    } else if (id === 'EX-41') {
+      inner = isB
+        ? `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+           <tr><td class="rh">2</td><td class="act">2026-사업부-001</td><td></td><td></td></tr>
+           <tr><td class="rh">3</td><td>2026-기획부-002</td><td></td><td></td></tr></table>`
+        : `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+           <tr><td class="rh">2</td><td class="ok">2026</td><td class="ok">사업부</td><td class="ok">001</td></tr>
+           <tr><td class="rh">3</td><td class="ok">2026</td><td class="ok">기획부</td><td class="ok">002</td></tr></table>`;
+    } else if (id === 'EX-43' || id === 'EX-22') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A (부서)</th><th>B (상태)</th></tr>
+        <tr><td class="rh">2</td><td>기획조정실</td><td>완료</td></tr>
+        <tr><td class="rh">3</td><td class="act">${isB?'총무부(오타)':'총무팀 ▼'}</td><td>진행</td></tr>
+        <tr><td class="rh">4</td><td>재무관리과</td><td>대기</td></tr></table>
+        ${isB?'':'<div class="xl-dialog"><div class="xl-dialog-hdr">▼ 선택 목록</div><div style="background:#DCFCE7;padding:1px 4px;border-radius:2px;font-weight:700">✓ 총무팀</div><div style="padding:1px 4px">기획조정실</div></div>'}`;
+    } else {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th></tr>
+        <tr><td class="rh">2</td><td class="${isB?'warn':'ok'}">${isB?'(주)가나 / "김 철 수"':'(주)가나 / "김철수"'}</td><td>100</td></tr>
+        <tr><td class="rh">3</td><td class="${isB?'err':'ok'}">${isB?'(빈 셀 / 중복 행)':'정제 완료 ✓'}</td><td>200</td></tr>
+        <tr><td class="rh">4</td><td>(주)다라</td><td>300</td></tr></table>`;
+    }
+  } else if (id === 'EX-45' || id === 'EX-46' || id === 'EX-47' || id === 'EX-48' || id === 'EX-49' || id === 'EX-50' || id === 'EX-51' || id === 'EX-52' || id === 'EX-53' || id === 'EX-54' || id === 'EX-55' || id === 'EX-65' || id === 'EX-67') {
+    fxCell = 'B2'; fxText = isB ? '서식 적용 전' : item.copy;
+    if (id === 'EX-46' || id === 'EX-67') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B (금액)</th><th>C (비율)</th></tr>
+        <tr><td class="rh">2</td><td>예산</td><td class="${isB?'':'act ok'}">${isB?'1250000000':(id==='EX-67'?'1,250 (백만)':'1,500,000')}</td><td class="${isB?'':'ok'}">${isB?'0.854':'85%'}</td></tr>
+        <tr><td class="rh">3</td><td>집행</td><td>${isB?'980000000':(id==='EX-67'?'980 (백만)':'980,000')}</td><td>${isB?'0.784':'78%'}</td></tr></table>`;
+    } else if (id === 'EX-47') {
+      const b = isB ? '' : 'bdr';
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td class="rh">1</td><td class="hdr ${b}">구분</td><td class="hdr ${b}">수량</td><td class="hdr ${b}">금액</td></tr>
+        <tr><td class="rh">2</td><td class="${b}">핵심구역</td><td class="${b}">609.8</td><td class="${b}">24.1억</td></tr>
+        <tr><td class="rh">3</td><td class="${b}">일반구역</td><td class="${b}">1,161.3</td><td class="${b}">20.6억</td></tr></table>`;
+    } else if (id === 'EX-48') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th></tr>
+        <tr><td class="rh">1</td><td class="hdr">항목</td><td class="hdr">금액</td></tr>
+        <tr><td class="rh">2</td><td>총사업비</td><td class="${isB?'err':'act ok'}">${isB?'######':'12,500,000'}</td></tr>
+        <tr><td class="rh">3</td><td>직접경비</td><td class="${isB?'err':'ok'}">${isB?'######':'1,385,810'}</td></tr></table>`;
+    } else if (id === 'EX-49') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td class="rh">1</td><td class="hdr" style="${isB?'':'border-bottom:2px solid #2563EB;border-right:2px solid #2563EB'}">${isB?'(스크롤 사라짐)':'항목명(고정)'}</td><td class="hdr" style="${isB?'':'border-bottom:2px solid #2563EB'}">예산</td><td class="hdr" style="${isB?'':'border-bottom:2px solid #2563EB'}">집행</td></tr>
+        <tr><td class="rh">42</td><td style="${isB?'':'border-right:2px solid #2563EB'}">낙동강</td><td>30.9억</td><td>28.4억</td></tr>
+        <tr><td class="rh">43</td><td style="${isB?'':'border-right:2px solid #2563EB'}">영산강</td><td>12.6억</td><td>11.9억</td></tr></table>`;
+    } else if (id === 'EX-54') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B (달성률)</th></tr>
+        <tr><td class="rh">2</td><td>영남지사</td><td>${isB?'95%':'<div class="xl-dbar" style="width:92%">95%</div>'}</td></tr>
+        <tr><td class="rh">3</td><td>중부지사</td><td>${isB?'60%':'<div class="xl-dbar" style="width:58%;background:#FCA5A5;color:#7F1D1D">⚠ 60%</div>'}</td></tr>
+        <tr><td class="rh">4</td><td>호남지사</td><td>${isB?'84%':'<div class="xl-dbar" style="width:82%">84%</div>'}</td></tr></table>`;
+    } else if (id === 'EX-65' || id === 'EX-53') {
+      inner = `<table class="xl-tbl"><tr><th></th><th>지사</th><th>1~3분기</th><th>${id==='EX-65'?'추세':'시각화'}</th></tr>
+        <tr><td class="rh">2</td><td>영남</td><td>120·145·180</td><td>${isB?'숫자만':'<svg viewBox="0 0 60 14" style="height:12px;width:54px"><polyline points="2,12 20,8 38,9 56,2" fill="none" stroke="#217346" stroke-width="2"/><circle cx="56" cy="2" r="2" fill="#F59E0B"/></svg>'}</td></tr>
+        <tr><td class="rh">3</td><td>호남</td><td>90·110·95</td><td>${isB?'숫자만':'<svg viewBox="0 0 60 14" style="height:12px;width:54px"><polyline points="2,10 20,4 38,9 56,6" fill="none" stroke="#217346" stroke-width="2"/><circle cx="20" cy="4" r="2" fill="#10B981"/></svg>'}</td></tr></table>`;
+    } else if (id === 'EX-55') {
+      inner = isB
+        ? `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th style="border-left:2px dashed #DC2626;color:#DC2626">C(2쪽잘림)</th></tr>
+           <tr><td class="rh">1</td><td class="hdr">항목</td><td class="hdr">수량</td><td class="err" style="border-left:2px dashed #DC2626">합계 ✂</td></tr>
+           <tr><td class="rh">2</td><td>조사비</td><td>129</td><td class="err" style="border-left:2px dashed #DC2626">44.7억</td></tr></table>`
+        : `<div style="display:flex;align-items:center;justify-content:center;height:100%;background:#E2E8F0;padding:4px">
+             <div style="background:#fff;border:1px solid #217346;padding:4px 10px;border-radius:3px;box-shadow:0 2px 5px rgba(0,0,0,.15);font-size:8.5px;text-align:center">
+               <div style="font-weight:700;color:#217346;margin-bottom:2px">✓ A4 1페이지 맞춤 · 가로 가운데</div>
+               <div style="color:#475569">항목 | 수량 | 합계 (잘림 0건)</div>
+             </div>
+           </div>`;
+    } else {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td class="rh">1</td><td class="${isB?'':'ok'}" colspan="${isB?1:3}" style="text-align:${isB?'left':'center'}">${isB?'2026 예산안':'2026 예산안 (병합 없이 가운데)'}</td>${isB?'<td></td><td></td>':''}</tr>
+        <tr><td class="rh">2</td><td>항목</td><td class="${isB?'':'ok'}">${isB?'900101-1234567':shortText(item.after, 14)}</td><td>유지</td></tr></table>`;
+    }
+  } else {
+    showTabs = (id === 'EX-14' || id === 'EX-59');
+    activeTabIdx = isB ? 0 : 1;
+    if (id === 'EX-58' || id === 'EX-56') {
+      inner = `<div style="padding:5px 8px;background:#F1F5F9;border-bottom:1px solid #CBD5E1;font-size:9px">
+        ${isB ? '마우스로 리본 메뉴 탐색 중…' : '<span class="xl-keytip">H</span>홈 &nbsp;<span class="xl-keytip">N</span>삽입 &nbsp;<span class="xl-keytip">A</span>데이터 &nbsp;<span class="xl-keytip">1</span>값붙여넣기'}
+      </div>
+      <table class="xl-tbl"><tr><th></th><th>A</th><th>B</th></tr>
+        <tr><td class="rh">1</td><td class="hdr">항목</td><td class="hdr">결과</td></tr>
+        <tr><td class="rh">2</td><td>단축 실행</td><td class="${isB?'':'ok'}">${isB?'클릭 3회':'키보드 0.5초 ✓'}</td></tr></table>`;
+    } else {
+      inner = `<table class="xl-tbl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><td class="rh">1</td><td class="hdr">항목</td><td class="hdr">상태</td><td class="hdr">비고</td></tr>
+        <tr><td class="rh">2</td><td>${isB?'총무팀':'경영지원팀'}</td><td class="${isB?'warn':'ok'}">${isB?shortText(item.before,11):shortText(item.after,11)}</td><td>${isB?'':'완료 ✓'}</td></tr>
+        <tr><td class="rh">3</td><td>데이터</td><td>시트 관리</td><td>${k}</td></tr></table>`;
+    }
   }
 
-  // Pattern B: HWP (표 격자 / 문단 텍스트 줄 / A4 페이지 분할 / 개체·그림 배치)
-  if (item.tab === 'hwp') {
-    if (dt.includes('표')) {
-      return `<svg viewBox="0 0 320 120">
-        <rect x="18" y="20" width="100" height="80" rx="5" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-        <line x1="18" y1="46" x2="118" y2="46" stroke="var(--svg-stroke)"/><line x1="18" y1="72" x2="118" y2="72" stroke="var(--svg-stroke)"/>
-        <line x1="52" y1="20" x2="52" y2="100" stroke="var(--svg-stroke)"/><line x1="84" y1="20" x2="84" y2="100" stroke="var(--svg-stroke)"/>
-        <rect x="20" y="22" width="30" height="22" fill="#3B82F6" fill-opacity=".22"/>
-        <rect x="126" y="45" width="68" height="28" rx="7" fill="#3B82F6"/><text x="160" y="62" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8.5" font-weight="800">${escHtml(shortText(keyBadge,11))}</text>
-        <rect x="202" y="20" width="100" height="80" rx="5" fill="var(--svg-panel)" stroke="#3B82F6"/>
-        <rect x="202" y="20" width="100" height="22" fill="#3B82F6" fill-opacity=".26"/>
-        <text x="252" y="34" text-anchor="middle" fill="#3B82F6" font-size="8.5" font-weight="700">HWP 표 편집</text>
-        <text x="252" y="70" text-anchor="middle" fill="var(--svg-text)" font-size="8.5">${afShort}</text>
-      </svg>`;
-    }
-    if (dt.includes('A4') || dt.includes('페이지')) {
-      return `<svg viewBox="0 0 320 120">
-        <rect x="26" y="16" width="54" height="88" rx="4" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-        <line x1="34" y1="32" x2="72" y2="32" stroke="var(--svg-muted)" stroke-width="3"/><line x1="34" y1="44" x2="66" y2="44" stroke="var(--svg-muted)" stroke-width="3"/>
-        <line x1="34" y1="88" x2="60" y2="88" stroke="#F87171" stroke-width="3"/>
-        <rect x="116" y="45" width="76" height="28" rx="7" fill="#3B82F6"/><text x="154" y="62" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8.5" font-weight="800">${escHtml(shortText(keyBadge,12))}</text>
-        <rect x="216" y="16" width="66" height="88" rx="4" fill="var(--svg-panel)" stroke="#3B82F6" stroke-width="1.6"/>
-        <line x1="226" y1="32" x2="272" y2="32" stroke="#3B82F6" stroke-width="3"/><line x1="226" y1="46" x2="272" y2="46" stroke="#3B82F6" stroke-width="3" opacity=".6"/>
-        <text x="249" y="80" text-anchor="middle" fill="#3B82F6" font-size="8" font-weight="700">쪽 정리 ✓</text>
-      </svg>`;
-    }
-    if (dt.includes('개체') || dt.includes('그림')) {
-      return `<svg viewBox="0 0 320 120">
-        <rect x="20" y="18" width="96" height="84" rx="5" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-        <rect x="38" y="34" width="44" height="36" rx="4" fill="#F87171" fill-opacity=".2" stroke="#F87171" transform="rotate(-6 60 52)"/>
-        <line x1="28" y1="52" x2="108" y2="52" stroke="var(--svg-muted)" stroke-width="2.5"/>
-        <rect x="126" y="45" width="68" height="28" rx="7" fill="#3B82F6"/><text x="160" y="62" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8.5" font-weight="800">${escHtml(shortText(keyBadge,11))}</text>
-        <rect x="204" y="18" width="96" height="84" rx="5" fill="var(--svg-panel)" stroke="#3B82F6"/>
-        <rect x="212" y="28" width="38" height="40" rx="4" fill="#3B82F6" fill-opacity=".25" stroke="#3B82F6"/>
-        <line x1="256" y1="36" x2="292" y2="36" stroke="var(--svg-text)" stroke-width="3"/><line x1="256" y1="48" x2="288" y2="48" stroke="var(--svg-muted)" stroke-width="3"/><line x1="256" y1="60" x2="290" y2="60" stroke="var(--svg-muted)" stroke-width="3"/>
-      </svg>`;
-    }
-    // HWP 문단 텍스트 줄
-    return `<svg viewBox="0 0 320 120">
-      <rect x="18" y="20" width="100" height="80" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <line x1="28" y1="38" x2="106" y2="38" stroke="var(--svg-muted)" stroke-width="3.5" stroke-linecap="round"/>
-      <line x1="28" y1="54" x2="94" y2="54" stroke="#F87171" stroke-width="3.5" stroke-linecap="round"/>
-      <line x1="28" y1="70" x2="72" y2="70" stroke="var(--svg-muted)" stroke-width="3.5" stroke-linecap="round"/>
-      <rect x="126" y="45" width="68" height="28" rx="7" fill="#3B82F6"/><text x="160" y="62" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8.5" font-weight="800">${escHtml(shortText(keyBadge,11))}</text>
-      <rect x="202" y="20" width="100" height="80" rx="6" fill="var(--svg-panel)" stroke="#3B82F6"/>
-      <line x1="214" y1="38" x2="290" y2="38" stroke="#3B82F6" stroke-width="3.5" stroke-linecap="round"/>
-      <line x1="214" y1="54" x2="290" y2="54" stroke="#3B82F6" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
-      <text x="252" y="82" text-anchor="middle" fill="#3B82F6" font-size="8.5" font-weight="700">${afShort}</text>
-    </svg>`;
-  }
-
-  // Pattern C: Windows (모니터 화면 분할 / 파일 탐색기 목록 / 클립보드·캡처 팝업 / 작업표시줄·시스템 창 / 키보드 단축키 흐름)
-  if (dt.includes('탐색기')) {
-    return `<svg viewBox="0 0 320 120">
-      <rect x="18" y="18" width="100" height="84" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <rect x="18" y="18" width="100" height="16" rx="4" fill="var(--svg-cell)"/>
-      <text x="68" y="29" text-anchor="middle" fill="var(--svg-muted)" font-size="8">📁 탐색기</text>
-      <line x1="28" y1="48" x2="96" y2="48" stroke="var(--svg-muted)" stroke-width="3"/>
-      <line x1="28" y1="64" x2="86" y2="64" stroke="var(--svg-muted)" stroke-width="3"/>
-      <line x1="28" y1="80" x2="92" y2="80" stroke="var(--svg-muted)" stroke-width="3"/>
-      <rect x="126" y="45" width="68" height="28" rx="7" fill="#06B6D4"/><text x="160" y="62" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="8.5" font-weight="800">${escHtml(shortText(keyBadge,11))}</text>
-      <rect x="202" y="18" width="100" height="84" rx="6" fill="var(--svg-panel)" stroke="#06B6D4"/>
-      <rect x="210" y="34" width="84" height="18" rx="3" fill="#06B6D4" fill-opacity=".22" stroke="#06B6D4"/>
-      <text x="252" y="46" text-anchor="middle" fill="#06B6D4" font-size="8.5" font-weight="700">즉시 정리 ✓</text>
-      <text x="252" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="8.5">${afShort}</text>
-    </svg>`;
-  }
-  if (dt.includes('클립보드') || dt.includes('캡처')) {
-    return `<svg viewBox="0 0 320 120">
-      <rect x="18" y="20" width="98" height="80" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <text x="67" y="63" text-anchor="middle" fill="var(--svg-muted)" font-size="8.5">${bfShort}</text>
-      <rect x="126" y="45" width="68" height="28" rx="7" fill="#06B6D4"/><text x="160" y="62" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="8.5" font-weight="800">${escHtml(shortText(keyBadge,11))}</text>
-      <rect x="204" y="16" width="96" height="88" rx="8" fill="var(--svg-panel)" stroke="#06B6D4" stroke-width="1.6"/>
-      <rect x="212" y="26" width="80" height="18" rx="4" fill="#06B6D4" fill-opacity=".24"/>
-      <rect x="212" y="50" width="80" height="18" rx="4" fill="var(--svg-cell)"/>
-      <text x="252" y="88" text-anchor="middle" fill="#06B6D4" font-size="8.5" font-weight="700">${afShort}</text>
-    </svg>`;
-  }
-  if (dt.includes('모니터') || dt.includes('화면')) {
-    return `<svg viewBox="0 0 320 120">
-      <rect x="18" y="18" width="100" height="68" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-      <line x1="56" y1="92" x2="80" y2="92" stroke="var(--svg-stroke)" stroke-width="3"/>
-      <rect x="30" y="30" width="52" height="36" rx="3" fill="var(--svg-cell)" stroke="#F87171"/>
-      <rect x="126" y="42" width="68" height="28" rx="7" fill="#06B6D4"/><text x="160" y="59" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="8.5" font-weight="800">${escHtml(shortText(keyBadge,11))}</text>
-      <rect x="202" y="18" width="100" height="68" rx="6" fill="var(--svg-panel)" stroke="#06B6D4"/>
-      <line x1="240" y1="92" x2="264" y2="92" stroke="#06B6D4" stroke-width="3"/>
-      <rect x="210" y="26" width="84" height="52" rx="3" fill="#06B6D4" fill-opacity=".2"/>
-      <text x="252" y="56" text-anchor="middle" fill="#06B6D4" font-size="8.5" font-weight="700">${afShort}</text>
-    </svg>`;
-  }
-  // Windows System / Keycap flow
-  return `<svg viewBox="0 0 320 120">
-    <rect x="24" y="22" width="272" height="76" rx="8" fill="var(--svg-panel)" stroke="var(--svg-stroke)"/>
-    <rect x="38" y="34" width="112" height="30" rx="6" fill="#06B6D4" fill-opacity=".2" stroke="#06B6D4"/>
-    <text x="94" y="53" text-anchor="middle" fill="#06B6D4" font-family="monospace" font-size="9.5" font-weight="800">${escHtml(shortText(keyBadge,15))}</text>
-    <path d="M158 49 H182 M176 43 L182 49 L176 55" fill="none" stroke="#06B6D4" stroke-width="2"/>
-    <rect x="190" y="34" width="92" height="30" rx="6" fill="var(--svg-cell)"/>
-    <text x="236" y="53" text-anchor="middle" fill="var(--svg-text)" font-size="9" font-weight="700">${escHtml(shortText(item.title,10))}</text>
-    <text x="160" y="84" text-anchor="middle" fill="var(--svg-muted)" font-size="8.5">${afShort}</text>
-  </svg>`;
+  return `<div class="app-scene xl-win">
+    <div class="xl-bar"><span class="xl-bar-title">📗 예산_산출내역.xlsx</span><span class="xl-win-ctl">─ □ ×</span></div>
+    <div class="xl-fxbar"><div class="xl-namebox">${fxCell}</div><div class="xl-fx">fx</div><div class="xl-fxval">${escHtml(fxText)}</div></div>
+    <div class="xl-grid-wrap">${inner}</div>
+    ${showTabs ? `<div class="xl-sheets"><span class="xl-tab ${activeTabIdx===0?'active':''}">1월(원본)</span><span class="xl-tab ${activeTabIdx===1?'active':''}">2월(복사본)</span><span class="xl-tab">요약</span></div>` : ''}
+  </div>`;
 }
 
-function renderCardSVG(item) {
+function renderHwpUI(item, mode) {
+  const isB = mode === 'before';
+  const id = item.id;
+  const dt = item.diagramType || '';
+  const k = escHtml(shortKey(item.copy));
+  let desk = '';
+
+  if (id === 'HW-11') {
+    desk = `<div class="hw-paper">
+      <table class="hw-tbl ${isB?'':'pub'}">
+        <tr><td>구분</td><td>소권역</td><td>예산(억)</td></tr>
+        <tr><td>낙동강</td><td>78개소</td><td>56.3</td></tr>
+        <tr><td>금·영산</td><td>43개소</td><td>28.1</td></tr>
+      </table>
+    </div>`;
+  } else if (id === 'HW-04' || id === 'HW-05') {
+    if (id === 'HW-04') {
+      desk = `<div class="hw-paper"><table class="hw-tbl">
+        ${isB ? '<tr><td class="f5">제목1</td><td class="f5">제목2</td><td class="f5">제목3</td></tr>'
+               : '<tr><td colspan="3" style="background:#DBEAFE;font-weight:700;color:#1E3A8A">2027년 추진 현황 (병합 완료)</td></tr>'}
+        <tr><td>영남</td><td>50개소</td><td>30.9억</td></tr>
+      </table></div>`;
+    } else {
+      desk = `<div class="hw-paper"><table class="hw-tbl">
+        <tr>${isB?'<td colspan="3" class="f5">세부 항목 (1칸)</td>':'<td style="background:#DBEAFE">1분기</td><td style="background:#DBEAFE">2분기</td><td style="background:#DBEAFE">3분기</td>'}</tr>
+        <tr><td colspan="3">추진 일정</td></tr>
+      </table></div>`;
+    }
+  } else if (id === 'HW-15') {
+    desk = `<div class="hw-paper mini"><div style="font-size:7.5px;color:#64748B;margin-bottom:2px">1쪽</div>
+      <table class="hw-tbl pub"><tr><td>구분</td><td>금액</td></tr><tr><td>한강</td><td>7.0억</td></tr><tr><td>낙동</td><td>56.3억</td></tr></table>
+    </div>
+    <div class="hw-paper mini"><div style="font-size:7.5px;color:${isB?'#DC2626':'#047857'};font-weight:700;margin-bottom:2px">2쪽 ${isB?'(제목없음)':'(자동반복✓)'}</div>
+      <table class="hw-tbl pub">${isB?'':'<tr><td>구분</td><td>금액</td></tr>'}<tr><td>금강</td><td>15.5억</td></tr><tr><td>영산</td><td>12.6억</td></tr></table>
+    </div>`;
+  } else if (id === 'HW-19') {
+    desk = `<div class="hw-paper">
+      <div style="font-weight:700;color:#1E3A5F;margin-bottom:2px">□ 야적퇴비 관리 추진</div>
+      ${isB ? '<div>○ 하천변 퇴비 적정보관 이행을 추진</div><div><span class="hw-bad">한다.</span> <span style="font-size:8px;color:#DC2626">← 2글자만 다음 줄!</span></div>'
+             : '<div style="letter-spacing:-0.05em">○ 하천변 퇴비 적정보관 이행을 <span class="hw-good">추진한다.</span></div><div style="font-size:8px;color:#047857;margin-top:2px">✓ 자간 축소로 1줄 깔끔 정리</div>'}
+    </div>`;
+  } else if (id === 'HW-24' || id === 'HW-25') {
+    desk = `<div class="hw-paper">
+      <div>○ (추진방향) 4대강 수계 통합 조사</div>
+      ${isB ? '<div><span class="hw-bad">및 현장 계도 체계를 구축함.</span></div><div style="font-size:8px;color:#DC2626">← 기호 밑으로 들쭉날쭉</div>'
+             : '<div style="padding-left:14px;border-left:1.5px dashed #10B981;margin-left:10px"><span class="hw-good">및 현장 계도 체계를 구축함.</span></div><div style="font-size:8px;color:#047857">✓ 첫 줄 본문 시작선 수직 맞춤</div>'}
+    </div>`;
+  } else if (id === 'HW-29') {
+    desk = `<div class="hw-paper" style="font-family:var(--font-mono);font-size:8.8px">
+      ${isB ? '<div>1. 사업개요 ......... 3</div><div>2. 추진계획 ........ <span class="hw-bad">12</span></div><div style="font-size:7.8px;color:#DC2626">← 끝선 삐뚤삐뚤</div>'
+             : '<div style="display:flex;justify-content:space-between"><span>1. 사업개요</span><span style="color:#94A3B8">···········</span><strong>3</strong></div><div style="display:flex;justify-content:space-between"><span>2. 추진계획</span><span style="color:#94A3B8">··········</span><strong style="color:#047857">12</strong></div>'}
+    </div>`;
+  } else if (id === 'HW-35') {
+    desk = `<div class="hw-paper mini" style="max-width:62px"><div style="color:#64748B">1~2쪽</div><div style="margin-top:6px">세로 본문</div></div>
+      <div class="hw-paper ${isB?'mini':'land'}" style="${isB?'max-width:62px;border-color:#EF4444':''}"><div style="font-weight:700;color:${isB?'#DC2626':'#0072CE'}">3쪽 ${isB?'세로(잘림)':'가로 구역 ✓'}</div><div style="margin-top:4px;font-size:8px">대형 통계표</div></div>
+      <div class="hw-paper mini" style="max-width:62px"><div style="color:#64748B">4쪽</div><div style="margin-top:6px">세로 본문</div></div>`;
+  } else if (id === 'HW-53' || id === 'HW-64') {
+    desk = `<div class="hw-paper">
+      <div>${isB?'<span class="hw-mark">[새쪽번호]</span> <span class="hw-mark">[감추기]</span>':'<span class="hw-good">조판부호 정리 완료 ✓</span>'}</div>
+      <div style="margin-top:3px">□ 2027년 세부 추진계획</div>
+      <div style="text-align:center;margin-top:auto;font-size:8.5px;color:${isB?'#DC2626':'#0072CE'};font-weight:700">${isB?'- 1 - (쪽번호 꼬임!)':'- 5 - (정상 연결)'}</div>
+    </div>`;
+  } else if (id === 'HW-56') {
+    desk = isB
+      ? `<div class="hw-paper"><div>1쪽 목차 ↔ 25쪽 본문</div><div style="color:#DC2626;font-size:8.5px;margin-top:3px">↕ 스크롤 반복 왕복 중…</div></div>`
+      : `<div class="hw-paper mini" style="max-width:none"><strong style="color:#0072CE">좌창 · 1쪽 목차</strong><div style="margin-top:2px">Ⅰ. 개요 ··· 3<br/>Ⅱ. 예산 ··· 25</div></div>
+         <div class="hw-paper mini" style="max-width:none;border-color:#0072CE"><strong style="color:#047857">우창 · 25쪽 본문</strong><div style="margin-top:2px">□ 소요예산<br/>9,142백만원</div></div>`;
+  } else if (id === 'HW-65') {
+    desk = `<div class="hw-paper" style="flex-direction:row;align-items:center;justify-content:space-around">
+      <div style="text-align:center"><div style="font-size:16px">📘</div><div style="font-size:8px;font-weight:700">보고서.hwpx</div></div>
+      <div style="font-weight:800;color:#0072CE">→</div>
+      <div style="text-align:center;padding:4px 10px;border-radius:6px;background:${isB?'#FEE2E2':'#ECFDF5'};border:1px solid ${isB?'#EF4444':'#10B981'}">
+        <div style="font-size:11px;font-weight:800;color:${isB?'#DC2626':'#047857'}">${isB?'서식 깨짐':'PDF 완료 ✓'}</div>
+        <div style="font-size:7.8px;color:#475569">${isB?'미설치 PC 불가':'글꼴·표 100% 고정'}</div>
+      </div>
+    </div>`;
+  } else if (dt.includes('표')) {
+    const sel = isB ? 'f5' : '';
+    desk = `<div class="hw-paper"><table class="hw-tbl ${!isB && id==='HW-12' ? 'pub' : ''}">
+      <tr><td class="${sel}" style="${!isB?'background:#DBEAFE;font-weight:700;color:#1E3A8A':''}">구분</td><td class="${sel}" style="${!isB?'background:#DBEAFE;font-weight:700':''}">내용</td><td style="${!isB?'background:#DBEAFE;font-weight:700':''}">금액</td></tr>
+      <tr><td>1</td><td>${isB?shortText(item.before,10):shortText(item.after,10)}</td><td class="${!isB?'hw-good':''}">${isB?'100':'600'}</td></tr>
+    </table></div>`;
+  } else if (dt.includes('개체') || dt.includes('그림')) {
+    desk = `<div class="hw-paper" style="flex-direction:row;align-items:center;gap:8px">
+      <div style="width:52px;height:48px;border-radius:4px;background:${isB?'#FEE2E2':'#DBEAFE'};border:1.5px solid ${isB?'#EF4444':'#0072CE'};display:grid;place-items:center;font-size:16px;${isB?'transform:rotate(-5deg)':''}">🖼️</div>
+      <div style="flex:1;font-size:8.8px">
+        <div style="font-weight:700;color:${isB?'#DC2626':'#0072CE'}">${isB?'글자 위로 겹침!':'글자처럼 고정 ✓'}</div>
+        <div style="color:#475569;margin-top:2px">${isB?shortText(item.before,18):shortText(item.after,18)}</div>
+      </div>
+    </div>`;
+  } else if (dt.includes('A4') || dt.includes('페이지')) {
+    desk = `<div class="hw-paper mini"><div style="color:#64748B">1쪽</div><div style="margin-top:3px">□ 추진계획<br/>○ 주요내용</div></div>
+      <div class="hw-paper mini" style="border-color:${isB?'#EF4444':'#0072CE'}"><div style="font-weight:700;color:${isB?'#DC2626':'#0072CE'}">2쪽 ${isB?'밀림':'고정 ✓'}</div><div style="margin-top:3px">${isB?shortText(item.before,16):shortText(item.after,16)}</div></div>`;
+  } else {
+    desk = `<div class="hw-paper">
+      <div style="font-weight:700;color:#1E3A5F;font-size:9.2px">□ ${escHtml(item.title)}</div>
+      <div style="margin-top:3px;font-size:8.8px;color:${isB?'#64748B':'#0F172A'}">
+        <span class="${isB?'hw-bad':'hw-good'}">${isB?'Before':'After'}</span>
+        ${escHtml(shortText(isB ? item.before : item.after, 34))}
+      </div>
+    </div>`;
+  }
+
+  return `<div class="app-scene hw-win">
+    <div class="hw-bar"><span>📘 한컴오피스 한글 — 추진계획.hwpx</span><span class="xl-win-ctl">─ □ ×</span></div>
+    <div class="hw-ribbon"><span class="hw-chip">맑은 고딕</span><span class="hw-chip">11pt</span><span style="margin-left:auto;color:#0072CE;font-weight:700">${k}</span></div>
+    <div class="hw-desk">${desk}</div>
+  </div>`;
+}
+
+function renderWin11UI(item, mode) {
+  const isB = mode === 'before';
+  const id = item.id;
+  const dt = item.diagramType || '';
+  const k = escHtml(shortKey(item.copy));
+  let desktop = '';
+  let clockTxt = (id === 'WIN-43' && !isB) ? '2026-12-31 목' : '2026-12-31';
+
+  if (id === 'WIN-01' || id === 'WIN-46') {
+    desktop = isB
+      ? `<div class="w11-app" style="position:absolute;left:18px;top:24px;width:130px;height:66px"><div class="w11-app-hdr"><span>📘 한글</span><span>×</span></div><div class="w11-app-body">창이 겹쳐 가려짐</div></div>
+         <div class="w11-app" style="position:absolute;left:64px;top:38px;width:136px;height:66px"><div class="w11-app-hdr"><span>🌐 브라우저</span><span>×</span></div><div class="w11-app-body">번갈아 클릭 필요</div></div>`
+      : `<div class="w11-app" style="flex:1;height:86px"><div class="w11-app-hdr" style="background:#DBEAFE"><span>📘 한글 (좌 50%)</span><span>□</span></div><div class="w11-app-body">보고서 작성</div></div>
+         <div style="flex:1;display:flex;flex-direction:column;gap:4px;height:86px">
+           <div class="w11-app" style="flex:1"><div class="w11-app-hdr" style="background:#DCFCE7"><span>📗 엑셀</span></div><div class="w11-app-body" style="padding:2px 5px">수치 대조</div></div>
+           <div class="w11-app" style="flex:1"><div class="w11-app-hdr"><span>🌐 참고자료</span></div><div class="w11-app-body" style="padding:2px 5px">${id==='WIN-46'?'3분할 스냅 ✓':'4분할 스냅 ✓'}</div></div>
+         </div>`;
+  } else if (id === 'WIN-02') {
+    desktop = `<div class="w11-app" style="flex:1;height:78px;opacity:${isB?1:0.55}"><div class="w11-app-hdr"><span>데스크톱 1</span></div><div class="w11-app-body">${isB?'보고서+카톡 뒤섞임':'보고서 · 엑셀 전용'}</div></div>
+      <div class="w11-app" style="flex:1;height:78px;border:2px solid #38BDF8"><div class="w11-app-hdr" style="background:#E0F2FE;color:#0369A1"><span>데스크톱 2</span></div><div class="w11-app-body">${isB?'(미생성)':'메신저 · 웹 분리 ✓'}</div></div>`;
+  } else if (id === 'WIN-47') {
+    desktop = `<div style="flex:1;height:78px;border:2px solid rgba(255,255,255,.45);border-radius:6px;padding:4px;background:rgba(15,23,42,.35)">
+        <div style="font-size:7.5px;margin-bottom:3px">모니터 1</div>
+        ${isB?'<div class="w11-app" style="height:54px"><div class="w11-app-hdr"><span>📗 엑셀</span></div><div class="w11-app-body">드래그 이동…</div></div>':'<div style="font-size:8px;opacity:.7;text-align:center;margin-top:16px">빈 화면</div>'}
+      </div>
+      <div style="font-weight:800;font-size:13px">→</div>
+      <div style="flex:1;height:78px;border:2px solid #38BDF8;border-radius:6px;padding:4px;background:rgba(15,23,42,.35)">
+        <div style="font-size:7.5px;margin-bottom:3px">모니터 2</div>
+        ${isB?'<div style="font-size:8px;opacity:.7;text-align:center;margin-top:16px">대기</div>':'<div class="w11-app" style="height:54px"><div class="w11-app-hdr" style="background:#DCFCE7"><span>📗 엑셀</span></div><div class="w11-app-body">즉시 이동 ✓</div></div>'}
+      </div>`;
+  } else if (id === 'WIN-12') {
+    desktop = isB
+      ? `<div class="w11-popup"><div style="font-weight:700;color:#DC2626">클립보드 1개만 유지</div><div style="margin-top:3px;color:#475569">이전 복사 내용 덮어쓰기됨…</div></div>`
+      : `<div class="w11-popup"><div style="font-weight:700;color:#0284C7;margin-bottom:3px">📋 클립보드 (Win + V)</div>
+          <div class="w11-row sel"><span>📌 한국환경보전원 영남지사</span><span>고정</span></div>
+          <div class="w11-row"><span>최근 복사 텍스트 #2</span><span>선택</span></div>
+          <div class="w11-row"><span>🖼️ 캡처 이미지 #3</span><span>선택</span></div></div>`;
+  } else if (id === 'WIN-13' || id === 'WIN-48') {
+    desktop = `<div style="position:absolute;inset:0;background:rgba(0,0,0,${isB?0.15:0.52});display:flex;align-items:center;justify-content:center;padding-top:14px">
+      <div style="width:76%;height:68px;border:2px dashed #38BDF8;background:rgba(255,255,255,0.94);color:#0F172A;border-radius:5px;padding:6px 8px;font-size:8.8px">
+        <div style="font-weight:700;color:#0284C7">${id==='WIN-48'?(isB?'복사 불가 이미지 표':'🔍 OCR 텍스트·표 추출 ✓'):(isB?'전체 화면 찍고 자르기':'✂️ 선택 영역 즉시 복사 ✓')}</div>
+        <div style="margin-top:3px;color:#334155">${id==='WIN-48'?'[테이블로 복사] → 엑셀 Ctrl+V':'드래그 후 바로 Ctrl+V 첨부'}</div>
+      </div>
+    </div>`;
+  } else if (id === 'WIN-15') {
+    desktop = `<div class="w11-popup"><div style="font-weight:700;color:#0284C7;margin-bottom:4px">이모지 · 기호 (Win + .)</div>
+      <div style="font-size:15px;letter-spacing:5px;text-align:center">${isB?'웹에서 검색·복사…':'✅ 📌 📊 🚀 💡 📅'}</div></div>`;
+  } else if (id === 'WIN-29') {
+    desktop = isB
+      ? `<div class="w11-app" style="width:84%;height:76px"><div class="w11-app-hdr"><span>⚠️ 결재 문서 열림</span></div><div class="w11-app-body" style="color:#DC2626">자리 비운 사이 화면 노출!</div></div>`
+      : `<div style="text-align:center"><div style="font-size:24px;font-weight:800;letter-spacing:1px;line-height:1.1">20:10</div><div style="font-size:9.5px;opacity:.9;margin-top:2px">🔒 12월 31일 목요일 · 잠금 완료</div></div>`;
+  } else if (id === 'WIN-30') {
+    desktop = isB
+      ? `<div style="position:absolute;inset:0;background:#000000;display:grid;place-items:center;color:#EF4444;font-size:10px;font-weight:700">⬛ 검은 화면 (응답 없음)</div>`
+      : `<div class="w11-app" style="width:84%;height:76px;border:2px solid #10B981"><div class="w11-app-hdr" style="background:#DCFCE7;color:#047857"><span>✓ 그래픽 드라이버 재시작 완료</span></div><div class="w11-app-body">작업 중이던 창 그대로 복구됨</div></div>`;
+  } else if (id === 'WIN-27' || id === 'WIN-28') {
+    desktop = `<div class="w11-app" style="width:88%;height:84px">
+      <div class="w11-app-hdr"><span>⚙️ 작업 관리자</span><span>×</span></div>
+      <div class="w11-app-body">
+        <div class="w11-row" style="background:#FEE2E2;color:#DC2626;font-weight:700"><span>한글 (응답 없음)</span><span>${isB?'먹통':'작업 끝내기 ✓'}</span></div>
+        <div class="w11-row"><span>Excel</span><span>CPU 3%</span></div>
+      </div></div>`;
+  } else if (id === 'WIN-34') {
+    desktop = `<div class="w11-cmd-win"><div class="w11-cmd-hdr">관리자: Windows 터미널</div>
+      <div class="w11-cmd-body"><span style="color:#38BDF8">C:\\&gt;</span> winget upgrade --all<br/>
+      <span style="color:${isB?'#FBBF24':'#34D399'}">${isB?'수동으로 개별 사이트 방문…':'✓ 전체 앱 보안 패치 일괄 완료'}</span></div></div>`;
+  } else if (id === 'WIN-35' || id === 'WIN-37' || id === 'WIN-38' || id === 'WIN-40' || id === 'WIN-41') {
+    const cmd = item.copy.includes('→') ? item.copy.split('→')[1].trim() : 'Win + R';
+    desktop = `<div class="w11-app" style="width:86%;height:82px">
+      <div class="w11-app-hdr"><span>⚡ 실행 (Win + R)</span><span>×</span></div>
+      <div class="w11-app-body">
+        <div style="font-size:8px;color:#64748B;margin-bottom:3px">열기(O):</div>
+        <div style="border:1.5px solid #0284C7;border-radius:3px;padding:2px 6px;font-family:var(--font-mono);font-weight:700;color:#0369A1;background:#F0F9FF">${escHtml(cmd)}</div>
+        <div style="text-align:right;margin-top:4px;font-size:8px;color:#047857;font-weight:700">${isB?'제어판 메뉴 탐색…':'[ 확인 ↵ ] 즉시 실행'}</div>
+      </div></div>`;
+  } else if (dt.includes('탐색기')) {
+    desktop = `<div class="w11-app" style="width:90%;height:86px">
+      <div class="w11-app-hdr" style="background:#FEF3C7;color:#92400E"><span>📁 파일 탐색기 · ${id==='WIN-50'?'shell:startup':'내 PC > 업무폴더'}</span><span>×</span></div>
+      <div class="w11-app-body">
+        <div class="w11-row sel"><span>📄 보고서_2027.hwpx</span><span>${isB?'수정 전':k}</span></div>
+        <div class="w11-row"><span>📁 ${id==='WIN-24'&&!isB?'(투명 폴더)':'추진계획_자료'}</span><span style="color:#64748B">${isB?'':'정리 ✓'}</span></div>
+      </div></div>`;
+  } else {
+    desktop = `<div class="w11-popup">
+      <div style="font-weight:700;color:#0284C7;margin-bottom:3px">💻 ${escHtml(item.title)}</div>
+      <div style="font-size:8.5px;color:${isB?'#DC2626':'#0F172A'}">${escHtml(shortText(isB ? item.before : item.after, 42))}</div>
+    </div>`;
+  }
+
+  return `<div class="app-scene w11-win">
+    <div class="w11-desktop">${desktop}</div>
+    <div class="w11-taskbar">
+      <div class="w11-tb-center">
+        <div class="w11-start"><span></span><span></span><span></span><span></span></div>
+        <div class="w11-tb-ico ${id==='WIN-06'&&!isB?'hl':''}">1</div>
+        <div class="w11-tb-ico">📁</div>
+        <div class="w11-tb-ico">📗</div>
+        <div class="w11-tb-ico">📘</div>
+      </div>
+      <div class="w11-clock" style="${id==='WIN-43'&&!isB?'color:#38BDF8;font-weight:800':''}">${clockTxt}</div>
+    </div>
+  </div>`;
+}
+
+function renderOfficeVisual(item, mode = 'after') {
+  const uiHtml = item.tab === 'excel'
+    ? renderExcelUI(item, mode)
+    : item.tab === 'hwp'
+      ? renderHwpUI(item, mode)
+      : renderWin11UI(item, mode);
+  const shotHtml = mode === 'after'
+    ? `<img class="real-shot" src="images/${escHtml(item.id)}.png" alt="" onerror="this.remove()" />`
+    : '';
+  return shotHtml + uiHtml;
+}
+
+function renderCardSVG(item, mode = 'after') {
   return ['charts','diagrams','antigravity','docs'].includes(item.tab)
     ? renderAiSVG(item)
-    : renderOfficeSVG(item);
+    : renderOfficeVisual(item, mode);
 }
+
 
 /* =========================================================
    3. STATE MANAGEMENT & DATA LOADING
@@ -1725,7 +2316,7 @@ async function loadOfficeData() {
 function rebuildAllItems(officeItems) {
   state.officeItems = officeItems;
   state.allItems = [...AI_CARDS, ...officeItems, ...state.customItems];
-  document.getElementById('totalBadge').textContent = `v2.0 · ${state.allItems.length}종`;
+  document.getElementById('totalBadge').textContent = `v2.5 · ${state.allItems.length}종`;
 }
 
 /* =========================================================
@@ -1876,10 +2467,11 @@ function renderGrid() {
     }).join('');
     const summaryText = item.desc || item.after || item.before || '';
     return `<article class="card" data-id="${escHtml(item.id)}">
-      <div class="card-thumb" data-open="${escHtml(item.id)}">
-        ${renderCardSVG(item)}
+      <div class="card-thumb" data-open="${escHtml(item.id)}" data-mode="after">
+        <div class="thumb-stage" style="width:100%;height:100%">${renderCardSVG(item, 'after')}</div>
         <span class="card-id-tag">${escHtml(item.id)}</span>
         <button class="fav-btn ${isFav ? 'active' : ''}" data-fav="${escHtml(item.id)}" title="즐겨찾기">${isFav ? '★' : '☆'}</button>
+        ${!isAI ? `<div class="ba-toggle" data-ba-id="${escHtml(item.id)}"><button type="button" data-setmode="before">전</button><button type="button" data-setmode="after" class="on-after">후</button></div>` : ''}
       </div>
       <div class="card-body">
         <div class="card-top">
@@ -1914,6 +2506,22 @@ function renderGrid() {
       renderAll();
     });
   });
+  grid.querySelectorAll('.ba-toggle button').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const wrap = btn.closest('.ba-toggle');
+      const id = wrap.dataset.baId;
+      const mode = btn.dataset.setmode;
+      const it = state.allItems.find(x => x.id === id);
+      if (!it) return;
+      const thumb = wrap.closest('.card-thumb');
+      thumb.querySelector('.thumb-stage').innerHTML = renderCardSVG(it, mode);
+      wrap.querySelectorAll('button').forEach(b => {
+        b.classList.remove('on-before', 'on-after');
+        if (b.dataset.setmode === mode) b.classList.add(mode === 'before' ? 'on-before' : 'on-after');
+      });
+    });
+  });
   grid.querySelectorAll('[data-open]').forEach(el => {
     el.addEventListener('click', () => {
       const it = state.allItems.find(x => x.id === el.dataset.open);
@@ -1946,7 +2554,13 @@ function openDetailModal(item) {
 
   if (isAI) {
     body.innerHTML = `
-      <div class="modal-svg-box">${renderCardSVG(item)}</div>
+      <div class="modal-svg-box" style="position:relative">
+        <div id="modalStage" style="width:100%;height:100%">${renderCardSVG(item, 'after')}</div>
+        <div class="ba-toggle" id="modalBaToggle" style="right:10px;bottom:10px">
+          <button type="button" data-setmode="before">적용 전</button>
+          <button type="button" data-setmode="after" class="on-after">적용 후</button>
+        </div>
+      </div>
       <div class="info-block"><div class="info-block-title">언제 쓰나요?</div>${escHtml(item.desc || '')}</div>
       <div class="form-grid">
         <div class="field"><label>주제 / 제목 ([주제])</label><input id="bldTopic" type="text" placeholder="예: 2027년 4대강수계 야적퇴비 예산 배분" /></div>
@@ -1992,6 +2606,19 @@ function openDetailModal(item) {
     `;
   }
 
+  const mToggle = document.getElementById('modalBaToggle');
+  if (mToggle) {
+    mToggle.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.setmode;
+        document.getElementById('modalStage').innerHTML = renderCardSVG(item, mode);
+        mToggle.querySelectorAll('button').forEach(b => {
+          b.classList.remove('on-before', 'on-after');
+          if (b.dataset.setmode === mode) b.classList.add(mode === 'before' ? 'on-before' : 'on-after');
+        });
+      });
+    });
+  }
   body.querySelectorAll('.tag-chip').forEach(ch => {
     ch.addEventListener('click', () => {
       document.getElementById('detailModal').classList.remove('open');
