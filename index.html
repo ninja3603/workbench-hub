@@ -1526,7 +1526,7 @@
     <div class="brand">
       <div class="brand-mark">WB</div>
       <span>WORKBENCH</span>
-      <span class="brand-sub" id="totalBadge">v2.6 · 260종</span>
+      <span class="brand-sub" id="totalBadge">v2.7 · 261종</span>
     </div>
 
     <div class="search-wrap">
@@ -2508,6 +2508,17 @@ function renderGeminiUI(item, mode) {
            <div style="font-weight:700;color:#047857">✓ ${id==='GM-16'?'평일 07:00 자동 브리핑 알림':id==='GM-15'?'영수증→Sheets·Docs 백그라운드 완결':id==='GM-18'?'빈 일정 확인 후 캘린더 승인 등록':id==='GM-30'?'손글씨·영수증→Docs/Sheets 자동화':'대화창 내 원스톱 조회·인라인 편집'}</div>
            <div style="font-size:7.9px;color:#475569;margin-top:2px">${escHtml(shortText(item.after, 38))}</div>
          </div>`;
+  } else if (id === 'GM-32') {
+    pill = '4단계 리서치';
+    body = isB
+      ? `<div class="gm-ai-card" style="border-color:#FECACA;background:#FEF2F2">
+           <div style="font-weight:700;color:#DC2626">⚠️ "조사해 줘" 한 줄 요청 한계</div>
+           <div style="font-size:8.1px;color:#7F1D1D;margin-top:2px">상위 기사 요약만 훑고 종료 · 수치 누락·환각 위험</div>
+         </div>`
+      : `<div class="gm-ai-card" style="gap:3px">
+           <div class="gm-setting-row" style="border-color:#8B5CF6;background:#EEF2FF"><span><strong>① 질문 5개 분해</strong> + 공식출처 필터</span><span class="gm-tag-ok">승인 ✓</span></div>
+           <div class="gm-setting-row"><span><strong>② 근거·도표 수집</strong> → <strong>③ 교차 검증</strong></span><span style="color:#4338CA;font-weight:700">밀도 2배 ↑</span></div>
+         </div>`;
   } else if (id === 'GM-13' || id === 'GM-14' || id === 'GM-28' || id === 'GM-29' || id === 'GM-31') {
     pill = id === 'GM-13' ? 'Deep Research' : id === 'GM-14' ? 'Notebook RAG' : id === 'GM-31' ? '3단 연계' : '데이터 분석';
     body = isB
@@ -2649,7 +2660,7 @@ async function loadOfficeData() {
 function rebuildAllItems(officeItems) {
   state.officeItems = officeItems;
   state.allItems = [...AI_CARDS, ...officeItems, ...state.customItems];
-  document.getElementById('totalBadge').textContent = `v2.6 · ${state.allItems.length}종`;
+  document.getElementById('totalBadge').textContent = `v2.7 · ${state.allItems.length}종`;
 }
 
 /* =========================================================
